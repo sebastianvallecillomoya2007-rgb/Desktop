@@ -7,6 +7,8 @@ require("dotenv").config();
 
 // Importar rutas
 const juegosRoutes = require("./routes/juegos.routes");
+console.log("RUTAS DE JUEGOS CARGADAS CORRECTAMENTE");
+const importacionRoutes = require("./routes/importacion.routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -53,12 +55,22 @@ app.get("/", (req, res) => {
 
 // Rutas de videojuegos
 app.use("/api/juegos", juegosRoutes);
+console.log("RUTA /api/juegos REGISTRADA");
+app.use("/api/importacion", importacionRoutes);
 
 // ==================================
 // INICIAR SERVIDOR
 // ==================================
 
-app.listen(PORT, () => {
+const servidor = app.listen(PORT, () => {
     console.log(`GameTracker API funcionando en http://localhost:${PORT}`);
+});
+
+servidor.on("close", () => {
+    console.log("El servidor se ha cerrado");
+});
+
+servidor.on("error", (error) => {
+    console.error("Error del servidor:", error);
 });
 
