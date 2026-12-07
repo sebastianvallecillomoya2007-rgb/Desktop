@@ -8,3 +8,11 @@ CREATE TABLE IF NOT EXISTS estados_juego (
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO estados_juego (nombre, descripcion)
+VALUES
+    ('Pendiente', 'Juego agregado, todavía no iniciado'),
+    ('En progreso', 'Juego actualmente en curso'),
+    ('Completado', 'Juego terminado'),
+    ('Abandonado', 'Juego que no se continuará')
+ON DUPLICATE KEY UPDATE nombre = estados_juego.nombre;

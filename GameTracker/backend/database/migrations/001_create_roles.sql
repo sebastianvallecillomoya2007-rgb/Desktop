@@ -10,3 +10,7 @@ CREATE TABLE IF NOT EXISTS roles (
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO roles (id, nombre, descripcion)
+VALUES (1, 'usuario', 'Rol predeterminado para usuarios')
+ON DUPLICATE KEY UPDATE nombre = roles.nombre;

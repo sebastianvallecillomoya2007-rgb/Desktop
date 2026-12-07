@@ -20,6 +20,7 @@ async function probarConexion() {
     } catch (error) {
         console.error("Error al conectar con MySQL:");
         console.error(error.message);
+        process.exitCode = 1;
 
     } finally {
         await pool.end();

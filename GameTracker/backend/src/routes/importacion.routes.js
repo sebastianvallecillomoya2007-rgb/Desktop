@@ -13,8 +13,17 @@ router.post("/freetogame", async (req, res) => {
 
         const resultado = await importarJuegos();
 
+        if (resultado.procesados === 0 && resultado.omitidos > 0) {
+            return res.status(500).json({
+                error: "No se pudo importar ningún videojuego",
+                resultado
+            });
+        }
+
         res.json({
-            mensaje: "Importación completada",
+            mensaje: resultado.omitidos > 0
+                ? "Importación completada parcialmente"
+                : "Importación completada",
             resultado
         });
 
