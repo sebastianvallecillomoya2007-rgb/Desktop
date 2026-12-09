@@ -1,16 +1,32 @@
-# React + Vite
+# GameTracker frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend de GameTracker construido con React y Vite.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+En desarrollo, Vite reenvía las solicitudes `/api` a `http://localhost:3000`.
+Inicia el backend de GameTracker para cargar el catálogo de videojuegos.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Si la API está alojada en otra dirección, define `VITE_API_BASE_URL` en un
+archivo `.env.local` del frontend, por ejemplo:
 
-## Expanding the ESLint configuration
+```sh
+VITE_API_BASE_URL=https://api.example.com
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La biblioteca consulta únicamente `GET /api/juegos` y `GET /api/juegos/:id`.
+No agrega ni modifica registros. El catálogo debe contener juegos para que
+aparezcan en la vista. Los datos de progreso, horas y actividad siguen siendo
+demostrativos y están separados del catálogo API.
+
+## Validación
+
+```sh
+npm run lint
+npm run build
+```

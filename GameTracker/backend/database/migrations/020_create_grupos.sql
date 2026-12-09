@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS grupos (
     nombre VARCHAR(150) NOT NULL,
     descripcion TEXT DEFAULT NULL,
     imagen VARCHAR(255) DEFAULT NULL,
+    imagen_url VARCHAR(500) DEFAULT NULL,
     privacidad ENUM('publico', 'privado')
         DEFAULT 'publico',
     fecha_creacion TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
