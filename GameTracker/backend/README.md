@@ -245,6 +245,26 @@ se almacenan con bcrypt. Los JWT usan HS256, expiran en un máximo de 24 horas y
 pueden revocarse al cerrar sesión o cambiar la contraseña. El cliente debe
 guardar el token de forma segura y eliminarlo tras logout.
 
+## Infraestructura de IA (preparacion)
+
+La capa interna esta preparada para un endpoint compatible con Chat Completions. Esta fase no expone una ruta de chat ni llama al proveedor por si sola. Para habilitar solicitudes en una fase posterior, configura estas variables en el .env del backend:
+
+~~~dotenv
+AI_PROVIDER=openai-compatible
+AI_BASE_URL=https://api.openai.com/v1
+AI_API_KEY=clave-del-proveedor
+AI_MODEL=modelo-habilitado-en-tu-cuenta
+AI_TIMEOUT_MS=20000
+AI_MAX_OUTPUT_TOKENS=700
+AI_MAX_MESSAGE_CHARS=2000
+AI_RATE_LIMIT=10
+AI_RATE_WINDOW_MS=60000
+~~~
+
+La URL, el modelo y la clave dependen del proveedor elegido. No copies la clave al frontend ni la guardes en el repositorio. Si falta cualquiera de los cuatro valores principales, el proveedor responde que no esta configurado y no simula respuestas. El adaptador limita tiempo, cantidad y tamano de mensajes, y no incluye detalles del proveedor en errores.
+
+Las herramientas internas se crean ligadas al ID autenticado y solo ejecutan SELECT parametrizados para biblioteca, estadisticas, sesiones, objetivos, logros desbloqueados y catalogo. No aceptan user_id como parametro y no escriben datos. La ruta de chat debera aplicar el limitador por usuario despues de autenticar, cuando se integre en una fase posterior.
+
 ## Endpoints
 
 Todos los cuerpos y respuestas usan JSON. Salvo los endpoints públicos del

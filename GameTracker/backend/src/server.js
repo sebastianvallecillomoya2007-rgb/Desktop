@@ -16,6 +16,7 @@ const progresoRoutes = require("./routes/progreso.routes");
 const comunidadRoutes = require("./routes/comunidad.routes");
 const estadisticasRoutes = require("./routes/estadisticas.routes");
 const adminRoutes = require("./routes/admin.routes");
+const aiRoutes = require("./routes/ai.routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -92,6 +93,7 @@ app.use("/api", progresoRoutes);
 app.use("/api", estadisticasRoutes);
 app.use("/api/comunidad", comunidadRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use((req, res) => {
     res.status(404).json({
