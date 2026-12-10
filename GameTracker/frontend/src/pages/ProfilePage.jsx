@@ -265,6 +265,7 @@ function ProfilePage() {
         banner_perfil: result.usuario.banner_perfil || '',
         biografia: result.usuario.biografia || '',
       })
+      window.dispatchEvent(new CustomEvent('gametracker:profile-updated', { detail: result.usuario }))
       setIsEditing(false)
       setFeedback('Tu perfil se guardó correctamente.')
     } catch (requestError) {

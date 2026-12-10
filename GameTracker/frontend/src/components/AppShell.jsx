@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import { getCurrentUser } from '../services/authApi.js'
 import Brand from './Brand.jsx'
 import LocalizedContent from '../i18n/LocalizedContent.jsx'
@@ -112,14 +112,23 @@ function NavigationIcon({ name }) {
   )
 }
 
+function PlayerAvatar({ user, name }) {
+  const [imageFailed, setImageFailed] = useState(false)
+  const photo = user?.foto_perfil
+
+  useEffect(() => setImageFailed(false), [photo])
+
+  return photo && !imageFailed
+    ? <img alt="" className="app-topbar__avatar" onError={() => setImageFailed(true)} src={photo} />
+    : <span aria-hidden="true" className="app-topbar__avatar">{name.slice(0, 2).toUpperCase()}</span>
+}
+
 function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const navigate = useNavigate()
   const [authState, setAuthState] = useState({ user: null, error: '' })
   const menuButtonRef = useRef(null)
   const authUser = authState.user
-  const playerName = authUser?.nombre_usuario || authUser?.nombre || 'Player_07'
-  const playerInitials = playerName.slice(0, 2).toUpperCase()
+  const playerName = authUser?.nombre || authUser?.nombre_usuario || 'Player_07'
   const wasMenuOpen = useRef(false)
 
   useEffect(() => {
@@ -132,6 +141,19 @@ function AppShell() {
         if (active) setAuthState({ user: null, error: 'No se pudo verificar la sesión.' })
       })
     return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    function handleProfileUpdate(event) {
+      const updatedUser = event.detail
+      if (!updatedUser) return
+      setAuthState((current) => current.user
+        ? { ...current, user: { ...current.user, ...updatedUser } }
+        : current)
+    }
+
+    window.addEventListener('gametracker:profile-updated', handleProfileUpdate)
+    return () => window.removeEventListener('gametracker:profile-updated', handleProfileUpdate)
   }, [])
 
   useEffect(() => {
@@ -222,23 +244,6 @@ function AppShell() {
           ))}
         </nav>
 
-        <nav className="app-sidebar__account" aria-label="Acceso a tu cuenta">
-          <span>CUENTA</span>
-          {authState.error && (
-            <p className="app-sidebar__account-error" role="status">
-              {authState.error}
-            </p>
-          )}
-          {authUser ? (
-            <span className="app-sidebar__account-user">{playerName}</span>
-          ) : (
-            <>
-              <Link onClick={(event) => { event.preventDefault(); closeMenu(); navigate('/', { state: { openLogin: true } }) }} to="/">Iniciar sesión</Link>
-              <Link onClick={(event) => { event.preventDefault(); closeMenu(); navigate('/', { state: { openRegister: true } }) }} to="/">Crear cuenta</Link>
-            </>
-          )}
-        </nav>
-
       </aside>
 
       <div className="app-main">
@@ -266,7 +271,7 @@ function AppShell() {
           </div>
           <div className="app-topbar__player">
             <SiteSettings compact />
-            <span className="app-topbar__avatar" aria-hidden="true">{playerInitials}</span>
+            <PlayerAvatar name={playerName} user={authUser} />
             <span className="app-topbar__player-name">{playerName}</span>
           </div>
         </header>

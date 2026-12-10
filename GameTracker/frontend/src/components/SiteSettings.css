@@ -523,3 +523,49 @@
     transition: none;
   }
 }
+
+/* Keep this component's surfaces tied to the active theme even if global CSS loads later. */
+html:not([data-theme='light']) .site-settings__panel,
+html:not([data-theme='light']) .site-settings__color-dialog {
+  border-color: color-mix(in srgb, var(--color-purple) 36%, var(--color-border));
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-purple) 9%, transparent), transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-cyan) 4%, var(--color-surface)), var(--color-surface) 58%, color-mix(in srgb, var(--color-purple) 5%, var(--color-surface)));
+}
+
+html:not([data-theme='light']) .site-settings__panel .site-settings__eyebrow,
+html:not([data-theme='light']) .site-settings__panel .site-settings__group h2,
+html:not([data-theme='light']) .site-settings__panel .site-settings__reset,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__eyebrow {
+  color: var(--color-purple);
+}
+
+html:not([data-theme='light']) .site-settings__panel .site-settings__select,
+html:not([data-theme='light']) .site-settings__panel .site-settings__toggle,
+html:not([data-theme='light']) .site-settings__panel .site-settings__note,
+html:not([data-theme='light']) .site-settings__panel .site-settings__color-swatch,
+html:not([data-theme='light']) .site-settings__color-dialog p,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__picker-preview small,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__picker-preview code,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__hue-control,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__hex-control,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__native-color {
+  color: var(--color-text-secondary);
+}
+
+html:not([data-theme='light']) .site-settings__panel select,
+html:not([data-theme='light']) .site-settings__panel input:not([type='checkbox']):not([type='color']),
+html:not([data-theme='light']) .site-settings__picker-preview,
+html:not([data-theme='light']) .site-settings__hex-control input,
+html:not([data-theme='light']) .site-settings__native-color input {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-secondary);
+}
+
+html:not([data-theme='light']) .site-settings__color-dialog h2,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__picker-preview strong,
+html:not([data-theme='light']) .site-settings__color-dialog .site-settings__hue-control output {
+  color: var(--color-text-primary);
+}
