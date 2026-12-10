@@ -1,0 +1,2 @@
+ALTER TABLE usuarios
+    ADD COLUMN banner_perfil VARCHAR(500) DEFAULT NULL;

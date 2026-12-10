@@ -16,7 +16,7 @@ async function obtenerBibliotecaItem(conexion, usuarioId, videojuegoId) {
     const [filas] = await conexion.execute(
         `SELECT b.id, b.usuario_id, b.videojuego_id, b.estado_id,
                 e.nombre AS estado, b.fecha_agregado, b.fecha_inicio,
-                b.fecha_finalizacion, b.horas_totales,
+                b.fecha_finalizacion, b.horas_totales, b.platinado,
                 EXISTS (
                     SELECT 1 FROM favoritos f
                     WHERE f.usuario_id = b.usuario_id
@@ -40,7 +40,7 @@ router.get("/", async (req, res) => {
         const [filas] = await pool.execute(
             `SELECT b.id, b.videojuego_id, b.estado_id, e.nombre AS estado,
                     b.fecha_agregado, b.fecha_inicio, b.fecha_finalizacion,
-                    b.horas_totales,
+                    b.horas_totales, b.platinado,
                     EXISTS (
                         SELECT 1 FROM favoritos f
                         WHERE f.usuario_id = b.usuario_id
@@ -163,6 +163,11 @@ router.patch("/:videojuegoId", async (req, res) => {
         });
     }
 
+    if (req.body.platinado !== undefined &&
+        ![true, false, 0, 1].includes(req.body.platinado)) {
+        return res.status(400).json({ error: "platinado debe ser un valor booleano" });
+    }
+
     const campos = [];
     const valores = [];
 
@@ -205,6 +210,27 @@ router.patch("/:videojuegoId", async (req, res) => {
         }
         campos.push("horas_totales = ?");
         valores.push(horas);
+    }
+
+    if (req.body.platinado !== undefined) {
+        const platinumValue = req.body.platinado === true || req.body.platinado === 1;
+        if (platinumValue) {
+            const [items] = await pool.execute(
+                `SELECT e.nombre AS estado
+                 FROM bibliotecas b
+                 JOIN estados_juego e ON e.id = b.estado_id
+                 WHERE b.usuario_id = ? AND b.videojuego_id = ?`,
+                [req.usuario.id, req.params.videojuegoId]
+            );
+            if (items.length === 0) {
+                return res.status(404).json({ error: "Videojuego no encontrado en la biblioteca" });
+            }
+            if (items[0].estado.toLocaleLowerCase("es") !== "completado") {
+                return res.status(409).json({ error: "Solo puedes marcar como platinado un juego completado" });
+            }
+        }
+        campos.push("platinado = ?");
+        valores.push(platinumValue ? 1 : 0);
     }
 
     if (campos.length === 0) {

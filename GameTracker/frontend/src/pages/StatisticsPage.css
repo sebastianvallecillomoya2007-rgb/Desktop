@@ -64,7 +64,7 @@
   width: 130px;
   height: 110px;
   border-radius: 50%;
-  background: var(--metric-glow, rgb(0 245 255 / 7%));
+  background: var(--metric-glow, color-mix(in srgb, var(--color-cyan) 7%, transparent));
   content: '';
   filter: blur(28px);
 }
@@ -106,7 +106,7 @@
 
 .statistics-metric--purple {
   --metric-color: var(--color-purple);
-  --metric-glow: rgb(139 92 246 / 9%);
+  --metric-glow: color-mix(in srgb, var(--color-purple) 9%, transparent);
 }
 
 .statistics-metric--green {
@@ -116,7 +116,7 @@
 
 .statistics-metric--magenta {
   --metric-color: var(--color-magenta);
-  --metric-glow: rgb(255 43 214 / 7%);
+  --metric-glow: color-mix(in srgb, var(--color-magenta) 7%, transparent);
 }
 
 .statistics-layout {
@@ -253,10 +253,10 @@
   width: min(100%, 34px);
   height: var(--bar-height);
   min-height: 3px;
-  border: 1px solid rgb(0 245 255 / 30%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, transparent);
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, rgb(0 245 255 / 74%), rgb(0 245 255 / 18%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-cyan) 74%, transparent), color-mix(in srgb, var(--color-cyan) 18%, transparent));
   transform-origin: bottom;
   animation: statistics-bar-in 420ms ease both;
 }
@@ -292,7 +292,7 @@
   height: 8px;
   border-radius: 3px;
   background: var(--color-cyan);
-  box-shadow: 0 0 10px rgb(0 245 255 / 22%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-cyan) 22%, transparent);
 }
 
 .statistics-comparison {
@@ -462,15 +462,15 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-cyan), rgb(0 245 255 / 42%));
+  background: linear-gradient(90deg, var(--color-cyan), color-mix(in srgb, var(--color-cyan) 42%, transparent));
 }
 
 .statistics-distribution__row:nth-child(4n + 2) .statistics-distribution__track span {
-  background: linear-gradient(90deg, var(--color-purple), rgb(139 92 246 / 44%));
+  background: linear-gradient(90deg, var(--color-purple), color-mix(in srgb, var(--color-purple) 44%, transparent));
 }
 
 .statistics-distribution__row:nth-child(4n + 3) .statistics-distribution__track span {
-  background: linear-gradient(90deg, var(--color-magenta), rgb(255 43 214 / 44%));
+  background: linear-gradient(90deg, var(--color-magenta), color-mix(in srgb, var(--color-magenta) 44%, transparent));
 }
 
 .statistics-distribution__row:nth-child(4n) .statistics-distribution__track span {

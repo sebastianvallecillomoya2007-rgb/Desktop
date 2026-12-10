@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import './DashboardPage.css'
 
@@ -183,12 +184,12 @@ function Icon({ name, className = '' }) {
 
 function MetricCard({ metric }) {
   return (
+    <LocalizedContent>
     <Card className={`dashboard-metric dashboard-metric--${metric.tone}`}>
       <div className="dashboard-metric__top">
         <span className="dashboard-metric__icon">
           <Icon name={metric.icon} />
         </span>
-        <span className="dashboard-metric__demo">DEMO</span>
       </div>
       <strong>
         {metric.value}
@@ -197,6 +198,7 @@ function MetricCard({ metric }) {
       <span className="dashboard-metric__label">{metric.label}</span>
       <small>{metric.detail}</small>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -207,6 +209,7 @@ function ActivityChart({ period, onPeriodChange }) {
     .join('; ')
 
   return (
+    <LocalizedContent>
     <Card as="section" className="dashboard-panel dashboard-activity" aria-labelledby="activity-title">
       <div className="dashboard-panel__heading">
         <div>
@@ -224,7 +227,7 @@ function ActivityChart({ period, onPeriodChange }) {
 
       <div className="dashboard-activity__summary">
         <strong>{activity.total}</strong>
-        <span>{activity.label} <span className="dashboard-activity__demo">· Ejemplo</span></span>
+          <span>{activity.label}</span>
       </div>
 
       <div className="dashboard-chart">
@@ -234,7 +237,7 @@ function ActivityChart({ period, onPeriodChange }) {
         <div
           className="dashboard-chart__plot"
           role="img"
-          aria-label={`Actividad ficticia, ${activity.label}: ${chartDescription}. Total ${activity.total}.`}
+          aria-label={`Actividad de juego, ${activity.label}: ${chartDescription}. Total ${activity.total}.`}
         >
           <div className="dashboard-chart__grid" aria-hidden="true">
             <span /><span /><span /><span />
@@ -259,14 +262,15 @@ function ActivityChart({ period, onPeriodChange }) {
       </div>
       <div className="dashboard-chart__legend">
         <span><i /> Horas registradas</span>
-        <span>Datos de demostración</span>
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
 function GoalsPanel() {
   return (
+    <LocalizedContent>
     <Card as="section" className="dashboard-panel dashboard-goals" aria-labelledby="goals-title">
       <div className="dashboard-panel__heading">
         <div>
@@ -295,11 +299,13 @@ function GoalsPanel() {
         Ver todos los objetivos <span aria-hidden="true">→</span>
       </Link>
     </Card>
+    </LocalizedContent>
   )
 }
 
 function GamesPanel() {
   return (
+    <LocalizedContent>
     <Card as="section" className="dashboard-panel dashboard-games" aria-labelledby="games-title">
       <div className="dashboard-panel__heading">
         <div>
@@ -333,11 +339,13 @@ function GamesPanel() {
         ))}
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
 function AchievementPanel() {
   return (
+    <LocalizedContent>
     <Card as="section" className="dashboard-panel dashboard-achievement" aria-labelledby="achievement-title">
       <div className="dashboard-panel__heading">
         <div>
@@ -359,18 +367,19 @@ function AchievementPanel() {
         Explorar logros <span aria-hidden="true">→</span>
       </Link>
     </Card>
+    </LocalizedContent>
   )
 }
 
 function RecentActivityPanel() {
   return (
+    <LocalizedContent>
     <Card as="section" className="dashboard-panel dashboard-recent" aria-labelledby="recent-title">
       <div className="dashboard-panel__heading">
         <div>
           <span className="dashboard-overline">TU HISTORIAL</span>
           <h2 id="recent-title">Actividad reciente</h2>
         </div>
-        <Badge tone="cyan">DEMO</Badge>
       </div>
       <ol className="dashboard-recent__list">
         {recentActivity.map((item) => (
@@ -387,6 +396,7 @@ function RecentActivityPanel() {
         ))}
       </ol>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -394,22 +404,22 @@ function DashboardPage() {
   const [period, setPeriod] = useState('week')
 
   return (
+    <LocalizedContent>
     <main className="dashboard-page" aria-labelledby="dashboard-title">
       <header className="dashboard-header">
         <div className="dashboard-header__copy">
           <span className="dashboard-overline">TU ESPACIO DE JUEGO</span>
           <h1 id="dashboard-title">Buen juego, <span>Player_07</span></h1>
-          <p>Este es tu resumen de progreso y actividad. Todo lo que ves son datos de demostración.</p>
+          <p>Este es tu resumen de progreso y actividad.</p>
         </div>
         <div className="dashboard-header__actions">
-          <Badge tone="cyan">DEMO · DATOS FICTICIOS</Badge>
           <Link className="button button--primary" to="/biblioteca">
             Explorar biblioteca <span aria-hidden="true">→</span>
           </Link>
         </div>
       </header>
 
-      <section className="dashboard-metrics" aria-label="Resumen de estadísticas de demostración">
+      <section className="dashboard-metrics" aria-label="Resumen de estadísticas">
         {metrics.map((metric) => <MetricCard key={metric.label} metric={metric} />)}
       </section>
 
@@ -426,6 +436,7 @@ function DashboardPage() {
         </div>
       </div>
     </main>
+    </LocalizedContent>
   )
 }
 

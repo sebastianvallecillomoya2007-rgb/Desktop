@@ -124,6 +124,35 @@ WHERE u.correo = 'correo-verificado@example.com';
 
 Comprueba el usuario afectado antes y después de ejecutar esta operación.
 
+### Provisionamiento seguro del administrador
+
+Usa `npm run provision-admin` para asignar el rol administrativo al correo
+configurado. El script crea el rol y sus permisos dentro de una transacción,
+almacena la contraseña con bcrypt (12 rondas) y no la imprime. Si la cuenta ya
+existe, actualiza rol y contraseña sin reactivar cuentas bloqueadas o inactivas.
+
+En PowerShell, proporciona la contraseña en un prompt oculto y elimina las
+variables de entorno al finalizar:
+
+```powershell
+$env:ADMIN_BOOTSTRAP_EMAIL = 'correo-verificado@example.com'
+$securePassword = Read-Host 'Contraseña de administrador' -AsSecureString
+$passwordPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
+try {
+    $env:ADMIN_BOOTSTRAP_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($passwordPointer)
+    npm run provision-admin
+} finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($passwordPointer)
+    Remove-Item Env:ADMIN_BOOTSTRAP_EMAIL -ErrorAction SilentlyContinue
+    Remove-Item Env:ADMIN_BOOTSTRAP_PASSWORD -ErrorAction SilentlyContinue
+    $securePassword.Dispose()
+}
+```
+
+Ejecuta el aprovisionamiento solo en la base correcta y después de verificar
+que controlas ese correo. El panel requiere el rol `administrador` en la
+interfaz y en cada ruta de la API.
+
 ## Iniciar y probar
 
 ```powershell

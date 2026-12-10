@@ -64,7 +64,7 @@
   height: 9px;
   border-radius: 50%;
   background: var(--color-magenta);
-  box-shadow: 0 0 12px rgb(255 43 214 / 42%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-magenta) 42%, transparent);
 }
 
 .rankings-controls__intro div {
@@ -84,7 +84,7 @@
 .rankings-controls select {
   min-height: 39px;
   padding: 0 32px 0 11px;
-  border: 1px solid rgb(255 43 214 / 32%);
+  border: 1px solid color-mix(in srgb, var(--color-magenta) 32%, transparent);
   border-radius: var(--radius-field);
   color: var(--color-text-primary);
   background: var(--color-surface-secondary);
@@ -142,9 +142,9 @@
   justify-content: center;
   padding: 17px 14px;
   overflow: hidden;
-  border-color: rgb(255 43 214 / 20%);
+  border-color: color-mix(in srgb, var(--color-magenta) 20%, transparent);
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(255 43 214 / 8%), transparent 58%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--color-magenta) 8%, transparent), transparent 58%),
     linear-gradient(145deg, rgb(17 23 37 / 98%), rgb(17 23 37 / 84%));
   box-shadow: 0 14px 34px rgb(0 0 0 / 19%);
   text-align: center;
@@ -155,14 +155,14 @@
 }
 
 .ranking-podium__card:hover {
-  border-color: rgb(255 43 214 / 45%);
-  box-shadow: 0 18px 42px rgb(255 43 214 / 8%);
+  border-color: color-mix(in srgb, var(--color-magenta) 45%, transparent);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--color-magenta) 8%, transparent);
   transform: translateY(-3px);
 }
 
 .ranking-podium__card--first {
   min-height: 250px;
-  border-color: rgb(255 43 214 / 44%);
+  border-color: color-mix(in srgb, var(--color-magenta) 44%, transparent);
 }
 
 .ranking-podium__card--second {
@@ -177,7 +177,7 @@
   position: absolute;
   top: 12px;
   right: 13px;
-  color: rgb(255 43 214 / 52%);
+  color: color-mix(in srgb, var(--color-magenta) 52%, transparent);
   font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 700;
@@ -194,11 +194,11 @@
   height: 58px;
   margin-bottom: 8px;
   place-items: center;
-  border: 1px solid rgb(255 43 214 / 46%);
+  border: 1px solid color-mix(in srgb, var(--color-magenta) 46%, transparent);
   border-radius: 18px 6px 18px 6px;
   color: var(--color-magenta);
   background:
-    radial-gradient(circle at 30% 20%, rgb(255 43 214 / 14%), transparent 65%),
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--color-magenta) 14%, transparent), transparent 65%),
     var(--color-surface-secondary);
   font-family: var(--font-display);
   font-size: 1rem;
@@ -209,7 +209,7 @@
   width: 66px;
   height: 66px;
   border-radius: 21px 7px 21px 7px;
-  box-shadow: 0 0 24px rgb(255 43 214 / 12%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-magenta) 12%, transparent);
   font-size: 1.12rem;
 }
 
@@ -265,9 +265,9 @@
   gap: 13px;
   margin-bottom: 17px;
   padding: 14px 17px;
-  border-color: rgb(255 43 214 / 32%);
+  border-color: color-mix(in srgb, var(--color-magenta) 32%, transparent);
   background:
-    linear-gradient(100deg, rgb(255 43 214 / 8%), transparent 68%),
+    linear-gradient(100deg, color-mix(in srgb, var(--color-magenta) 8%, transparent), transparent 68%),
     var(--color-surface);
 }
 
@@ -277,10 +277,10 @@
   height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(255 43 214 / 42%);
+  border: 1px solid color-mix(in srgb, var(--color-magenta) 42%, transparent);
   border-radius: 13px 4px 13px 4px;
   color: var(--color-magenta);
-  background: rgb(255 43 214 / 8%);
+  background: color-mix(in srgb, var(--color-magenta) 8%, transparent);
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 700;
@@ -386,11 +386,11 @@
 }
 
 .ranking-row--current {
-  background: linear-gradient(90deg, rgb(255 43 214 / 9%), rgb(255 43 214 / 2%));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-magenta) 9%, transparent), color-mix(in srgb, var(--color-magenta) 2%, transparent));
 }
 
 .ranking-row--current:hover {
-  background: linear-gradient(90deg, rgb(255 43 214 / 13%), rgb(255 43 214 / 4%));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-magenta) 13%, transparent), color-mix(in srgb, var(--color-magenta) 4%, transparent));
 }
 
 .ranking-row td,
@@ -435,9 +435,9 @@
 }
 
 .ranking-row--current .ranking-row__avatar {
-  border-color: rgb(255 43 214 / 42%);
+  border-color: color-mix(in srgb, var(--color-magenta) 42%, transparent);
   color: var(--color-magenta);
-  background: rgb(255 43 214 / 8%);
+  background: color-mix(in srgb, var(--color-magenta) 8%, transparent);
 }
 
 .ranking-row__player > span:last-child {
@@ -489,7 +489,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: rgb(255 43 214 / 76%);
+  background: color-mix(in srgb, var(--color-magenta) 76%, transparent);
 }
 
 .ranking-row--current .ranking-row__progress i {

@@ -1,17 +1,23 @@
 import { Link } from 'react-router-dom'
 import Badge from './Badge.jsx'
 import Brand from './Brand.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
+import SiteSettings from './SiteSettings.jsx'
 import '../styles/auth.css'
 
 function AuthLayout({ children }) {
   return (
+    <LocalizedContent>
     <div className="auth-shell">
       <header className="auth-header">
         <div className="auth-container auth-header__inner">
           <Brand />
-          <Link className="auth-header__back" to="/">
-            <span aria-hidden="true">←</span> Volver a la portada
-          </Link>
+          <div className="auth-header__actions">
+            <SiteSettings compact />
+            <Link className="auth-header__back" to="/">
+              <span aria-hidden="true">←</span> Volver a la portada
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -33,7 +39,7 @@ function AuthLayout({ children }) {
               <li><span aria-hidden="true">03</span> Juega en comunidad</li>
             </ul>
             <div className="auth-story__signal" aria-hidden="true">
-              <span className="auth-story__signal-label">GAME TRACKER / DEMO</span>
+              <span className="auth-story__signal-label">GAME TRACKER / PLAYER SPACE</span>
               <div className="auth-story__signal-bars">
                 <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
               </div>
@@ -48,9 +54,10 @@ function AuthLayout({ children }) {
       </main>
 
       <footer className="auth-footer">
-        Demo de interfaz: no se conecta a un servidor ni almacena tus datos.
+        Tu progreso gaming, en un solo lugar.
       </footer>
     </div>
+    </LocalizedContent>
   )
 }
 

@@ -6,8 +6,8 @@
   flex-direction: column;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 18% 44%, rgb(0 245 255 / 6%), transparent 37%),
-    radial-gradient(ellipse at 82% 18%, rgb(139 92 246 / 9%), transparent 34%),
+    radial-gradient(ellipse at 18% 44%, color-mix(in srgb, var(--color-cyan) 6%, transparent), transparent 37%),
+    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--color-purple) 9%, transparent), transparent 34%),
     var(--color-background);
 }
 
@@ -29,7 +29,7 @@
 
 .auth-header {
   position: relative;
-  z-index: 1;
+  z-index: 20;
   border-bottom: 1px solid rgb(38 52 75 / 72%);
   background: rgb(8 11 18 / 66%);
 }
@@ -39,6 +39,19 @@
   min-height: 76px;
   align-items: center;
   justify-content: space-between;
+}
+
+.auth-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-header .site-settings__panel {
+  position: fixed;
+  top: 72px;
+  right: 12px;
+  width: min(360px, calc(100vw - 24px));
 }
 
 .auth-header__back {
@@ -121,7 +134,7 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 22%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 22%, transparent);
   border-radius: 8px;
   color: var(--color-cyan);
   font-family: var(--font-display);
@@ -159,7 +172,7 @@
   width: 100%;
   height: var(--bar-height, 45%);
   border-radius: 3px;
-  background: linear-gradient(180deg, var(--color-cyan), rgb(0 245 255 / 18%));
+  background: linear-gradient(180deg, var(--color-cyan), color-mix(in srgb, var(--color-cyan) 18%, transparent));
   opacity: 0.72;
 }
 
@@ -188,7 +201,7 @@
   padding: clamp(24px, 4vw, 38px);
   border-color: rgb(38 52 75 / 86%);
   background: linear-gradient(145deg, rgb(17 23 37 / 97%), rgb(13 18 29 / 97%));
-  box-shadow: 0 24px 80px rgb(0 0 0 / 32%), 0 0 44px rgb(0 245 255 / 4%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 32%), 0 0 44px color-mix(in srgb, var(--color-cyan) 4%, transparent);
 }
 
 .auth-card--register {
@@ -281,7 +294,7 @@
 }
 
 .form-field__input[aria-invalid='true']:focus {
-  box-shadow: 0 0 0 3px rgb(255 43 214 / 18%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-magenta) 18%, transparent);
 }
 
 .form-field__control--trailing .form-field__input {
@@ -493,14 +506,14 @@
 }
 
 .auth-message--error {
-  border-color: rgb(255 43 214 / 32%);
-  background: rgb(255 43 214 / 7%);
+  border-color: color-mix(in srgb, var(--color-magenta) 32%, transparent);
+  background: color-mix(in srgb, var(--color-magenta) 7%, transparent);
   color: #ff9aeb;
 }
 
 .auth-message--info {
-  border-color: rgb(0 245 255 / 26%);
-  background: rgb(0 245 255 / 5%);
+  border-color: color-mix(in srgb, var(--color-cyan) 26%, transparent);
+  background: color-mix(in srgb, var(--color-cyan) 5%, transparent);
   color: #9afaff;
 }
 
@@ -558,9 +571,9 @@
 .auth-demo button {
   flex: 0 0 auto;
   padding: 8px 10px;
-  border: 1px solid rgb(0 245 255 / 35%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 35%, transparent);
   border-radius: 7px;
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   color: var(--color-cyan);
   cursor: pointer;
   font: inherit;
@@ -574,7 +587,7 @@
 
 .auth-demo button:hover {
   border-color: var(--color-cyan);
-  background: rgb(0 245 255 / 12%);
+  background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
 }
 
 .auth-demo button:active {
@@ -673,6 +686,10 @@
 
   .auth-header__back {
     font-size: 0.74rem;
+  }
+
+  .auth-header__actions {
+    gap: 8px;
   }
 
   .auth-story h1 {

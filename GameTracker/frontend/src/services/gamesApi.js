@@ -4,6 +4,11 @@ const API_BASE_URL = (
 
 export const gamesApiBaseUrl = API_BASE_URL || '/api'
 
+export function buildApiUrl(path) {
+  const apiPath = path.startsWith('/') ? path : `/${path}`
+  return `${API_BASE_URL}/api${apiPath}`
+}
+
 function buildGamesUrl(options) {
   const params = new URLSearchParams({
     pagina: String(options.page ?? 1),
@@ -16,7 +21,7 @@ function buildGamesUrl(options) {
   if (options.genre) params.set('genero', options.genre)
   if (options.platform) params.set('plataforma', options.platform)
 
-  return `${API_BASE_URL}/api/juegos?${params}`
+  return `${buildApiUrl('/juegos')}?${params}`
 }
 
 async function readJson(response, resourceName) {
@@ -54,7 +59,7 @@ export async function fetchGames(options = {}, { signal } = {}) {
 
 export async function fetchGame(gameId, { signal } = {}) {
   const response = await fetch(
-    `${API_BASE_URL}/api/juegos/${encodeURIComponent(gameId)}`,
+    buildApiUrl(`/juegos/${encodeURIComponent(gameId)}`),
     {
       headers: { Accept: 'application/json' },
       signal,

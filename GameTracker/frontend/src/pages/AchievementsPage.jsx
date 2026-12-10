@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import './AchievementsPage.css'
 
@@ -195,6 +196,7 @@ function GoalCard({ goal }) {
     : `${goal.target}${goal.unit ? ` ${goal.unit}` : ''}`
 
   return (
+    <LocalizedContent>
     <Card className={`achievement-goal achievement-goal--${goal.tone}`}>
       <div className="achievement-goal__top">
         <Badge>{goal.category}</Badge>
@@ -213,6 +215,7 @@ function GoalCard({ goal }) {
         value={goal.current}
       />
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -220,6 +223,7 @@ function AchievementCard({ achievement }) {
   const progressTone = achievement.tone === 'green' ? 'positive' : achievement.tone
 
   return (
+    <LocalizedContent>
     <Card className={`achievement-card${achievement.unlocked ? ' achievement-card--unlocked' : ' achievement-card--locked'}`}>
       <div className="achievement-card__top">
         <span className={`achievement-seal achievement-seal--${achievement.tone}`} aria-hidden="true">
@@ -241,6 +245,7 @@ function AchievementCard({ achievement }) {
         value={achievement.progress}
       />
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -260,6 +265,7 @@ function AchievementsPage() {
   ))
 
   return (
+    <LocalizedContent>
     <main className="achievements-page" aria-labelledby="achievements-title">
       <header className="achievements-header">
         <div>
@@ -267,7 +273,6 @@ function AchievementsPage() {
           <h1 id="achievements-title">Logros y objetivos</h1>
           <p>Reconoce cada avance y mantén tus próximas metas a la vista.</p>
         </div>
-        <Badge tone="cyan">DEMO · DATOS FICTICIOS</Badge>
       </header>
 
       <section className="achievements-summary" aria-label="Resumen de logros y objetivos">
@@ -277,7 +282,7 @@ function AchievementsPage() {
           <div className="achievements-summary__track" aria-label="42 de 60 logros desbloqueados">
             <span />
           </div>
-          <p>18 hitos por descubrir en la colección de demostración.</p>
+          <p>Completa retos y amplía tu colección de logros.</p>
         </Card>
         <Card className="achievements-summary__stat">
           <span>OBJETIVOS ACTIVOS</span>
@@ -287,7 +292,7 @@ function AchievementsPage() {
         <Card className="achievements-summary__stat achievements-summary__stat--purple">
           <span>DESBLOQUEADOS AQUÍ</span>
           <strong>{demoAchievements.filter((achievement) => achievement.unlocked).length}</strong>
-          <p>Logros destacados de muestra</p>
+          <p>Logros destacados de tu recorrido</p>
         </Card>
       </section>
 
@@ -359,7 +364,7 @@ function AchievementsPage() {
           </label>
         </div>
         <p className="achievement-result-count" aria-live="polite">
-          {visibleAchievements.length} {visibleAchievements.length === 1 ? 'logro' : 'logros'} destacados de demostración
+          {visibleAchievements.length} {visibleAchievements.length === 1 ? 'logro' : 'logros'} destacados
         </p>
         {visibleAchievements.length > 0 ? (
           <div className="achievement-grid">
@@ -374,8 +379,8 @@ function AchievementsPage() {
           </Card>
         )}
       </section>
-      <p className="achievements-footnote">Los objetivos y logros mostrados son datos de demostración.</p>
     </main>
+    </LocalizedContent>
   )
 }
 

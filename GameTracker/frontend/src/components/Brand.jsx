@@ -8,10 +8,7 @@ function Brand({ footer = false }) {
       aria-label="GameTracker, inicio"
     >
       <span className="brand__mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
+        <img alt="" src="/images/gametracker-emblem.png" />
       </span>
       <span className="brand__name">
         GAME<span>TRACKER</span>

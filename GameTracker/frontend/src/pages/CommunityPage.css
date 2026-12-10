@@ -57,9 +57,9 @@
 .community-composer {
   min-width: 0;
   padding: 18px;
-  border-color: rgb(0 245 255 / 22%);
+  border-color: color-mix(in srgb, var(--color-cyan) 22%, transparent);
   background:
-    radial-gradient(ellipse at 100% 0%, rgb(0 245 255 / 6%), transparent 52%),
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-cyan) 6%, transparent), transparent 52%),
     linear-gradient(145deg, rgb(17 23 37 / 98%), rgb(17 23 37 / 84%));
 }
 
@@ -95,7 +95,7 @@
 
 .community-composer textarea:focus-visible,
 .community-comments input:focus-visible {
-  border-color: rgb(0 245 255 / 52%);
+  border-color: color-mix(in srgb, var(--color-cyan) 52%, transparent);
   outline: 0;
   box-shadow: var(--shadow-focus);
 }
@@ -196,9 +196,9 @@
 }
 
 .community-filter--active {
-  border-color: rgb(0 245 255 / 34%);
+  border-color: color-mix(in srgb, var(--color-cyan) 34%, transparent);
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
 }
 
 .community-feedback {
@@ -224,7 +224,7 @@
 }
 
 .community-post:hover {
-  border-color: rgb(0 245 255 / 28%);
+  border-color: color-mix(in srgb, var(--color-cyan) 28%, transparent);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -242,10 +242,10 @@
   height: 38px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(139 92 246 / 34%);
+  border: 1px solid color-mix(in srgb, var(--color-purple) 34%, transparent);
   border-radius: 12px 4px 12px 4px;
   color: var(--color-purple);
-  background: rgb(139 92 246 / 8%);
+  background: color-mix(in srgb, var(--color-purple) 8%, transparent);
   font-family: var(--font-display);
   font-size: 0.65rem;
   font-weight: 700;
@@ -381,17 +381,17 @@
 .community-post__submit {
   min-height: 34px;
   padding: 0 11px;
-  border: 1px solid rgb(0 245 255 / 34%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 34%, transparent);
   border-radius: 8px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   font-size: 0.63rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .community-post__submit:hover:not(:disabled) {
-  background: rgb(0 245 255 / 13%);
+  background: color-mix(in srgb, var(--color-cyan) 13%, transparent);
 }
 
 .community-post__submit:disabled {
@@ -545,25 +545,25 @@
   width: 35px;
   height: 35px;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 30%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, transparent);
   border-radius: 11px 4px 11px 4px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   font-family: var(--font-display);
   font-size: 0.6rem;
   font-weight: 700;
 }
 
 .community-group--purple .community-group__mark {
-  border-color: rgb(139 92 246 / 36%);
+  border-color: color-mix(in srgb, var(--color-purple) 36%, transparent);
   color: var(--color-purple);
-  background: rgb(139 92 246 / 8%);
+  background: color-mix(in srgb, var(--color-purple) 8%, transparent);
 }
 
 .community-group--magenta .community-group__mark {
-  border-color: rgb(255 43 214 / 32%);
+  border-color: color-mix(in srgb, var(--color-magenta) 32%, transparent);
   color: var(--color-magenta);
-  background: rgb(255 43 214 / 7%);
+  background: color-mix(in srgb, var(--color-magenta) 7%, transparent);
 }
 
 .community-group__copy {
@@ -590,10 +590,10 @@
 .community-group__button {
   min-height: 28px;
   padding: 0 8px;
-  border: 1px solid rgb(0 245 255 / 34%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 34%, transparent);
   border-radius: 7px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   font-size: 0.54rem;
   font-weight: 700;
   cursor: pointer;
@@ -605,7 +605,7 @@
 
 .community-group__button:hover {
   border-color: var(--color-cyan);
-  background: rgb(0 245 255 / 12%);
+  background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
 }
 
 .community-group__button--joined {

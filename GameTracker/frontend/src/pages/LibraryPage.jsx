@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import { demoGames } from '../data/demoGames.js'
 import {
@@ -44,6 +45,7 @@ function LibraryIcon({ name }) {
 
 function GameCover({ game, detail = false }) {
   return (
+    <LocalizedContent>
     <div
       className={`library-cover library-cover--${game.tone}${detail ? ' library-cover--detail' : ''}`}
       aria-hidden="true"
@@ -51,8 +53,9 @@ function GameCover({ game, detail = false }) {
       <span className="library-cover__grid" />
       <span className="library-cover__orb" />
       <span className="library-cover__initials">{game.initials}</span>
-      <span className="library-cover__caption">GAMETRACKER · DEMO</span>
+      <span className="library-cover__caption">GAMETRACKER</span>
     </div>
+    </LocalizedContent>
   )
 }
 
@@ -89,6 +92,7 @@ function ApiGameCover({ game, detail = false }) {
     .toUpperCase()
 
   return (
+    <LocalizedContent>
     <div className={`library-api-cover${detail ? ' library-api-cover--detail' : ''}`}>
       {game.imagen_url && !imageFailed ? (
         <img
@@ -104,6 +108,7 @@ function ApiGameCover({ game, detail = false }) {
       )}
       <span className="library-api-cover__source">CATÁLOGO · API</span>
     </div>
+    </LocalizedContent>
   )
 }
 
@@ -111,6 +116,7 @@ function GameCard({ game }) {
   const progressTone = game.tone === 'green' ? 'positive' : game.tone
 
   return (
+    <LocalizedContent>
     <Card className="library-game-card">
       <Link
         aria-label={`Ver detalles de ${game.title}`}
@@ -138,6 +144,7 @@ function GameCard({ game }) {
         />
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -147,6 +154,7 @@ function ApiGameCard({ game }) {
   const score = Number(game.puntuacion_rawg)
 
   return (
+    <LocalizedContent>
     <Card className="library-game-card library-game-card--api">
       <Link
         aria-label={`Ver detalles de ${game.nombre}`}
@@ -186,6 +194,7 @@ function ApiGameCard({ game }) {
         </p>
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -200,6 +209,7 @@ function Pagination({ page, pageCount, onChange }) {
   )
 
   return (
+    <LocalizedContent>
     <nav className="library-pagination" aria-label="Paginación de la biblioteca">
       <button
         aria-label="Página anterior"
@@ -258,6 +268,7 @@ function Pagination({ page, pageCount, onChange }) {
         →
       </button>
     </nav>
+    </LocalizedContent>
   )
 }
 
@@ -379,6 +390,7 @@ function ApiCatalog() {
   const lastResult = Math.min(page * apiPageSize, total)
 
   return (
+    <LocalizedContent>
     <section className="library-api" aria-label="Catálogo de videojuegos conectado">
       <div className="library-api__summary" aria-label="Resumen del catálogo API">
         <div>
@@ -532,6 +544,7 @@ function ApiCatalog() {
         personal no son proporcionados por esta API.
       </p>
     </section>
+    </LocalizedContent>
   )
 }
 
@@ -589,7 +602,8 @@ function LibraryCatalog() {
   }
 
   return (
-    <section className="library-collection" aria-label="Colección personal de demostración">
+    <LocalizedContent>
+    <section className="library-collection" aria-label="Colección personal">
       <section className="library-summary" aria-label="Resumen de la biblioteca">
         <div>
           <strong>{demoGames.length}</strong>
@@ -709,8 +723,8 @@ function LibraryCatalog() {
 
         <Pagination onChange={setPage} page={currentPage} pageCount={pageCount} />
       </section>
-      <p className="library-footnote">La colección y el progreso mostrados son datos de demostración.</p>
     </section>
+    </LocalizedContent>
   )
 }
 
@@ -719,22 +733,25 @@ function DemoGameDetail({ gameId }) {
 
   if (!game) {
     return (
+      <LocalizedContent>
       <main className="library-page" aria-labelledby="library-title">
         <Card className="library-empty library-empty--detail">
           <span className="library-overline">BIBLIOTECA</span>
           <h1 id="library-title">Juego no encontrado</h1>
-          <p>Este juego no está disponible en la colección de demostración.</p>
+          <p>Este juego no está disponible en tu colección.</p>
           <Link className="button button--secondary" to="/biblioteca">
             <LibraryIcon name="back" /> Volver a la biblioteca
           </Link>
         </Card>
       </main>
+      </LocalizedContent>
     )
   }
 
   const progressTone = game.tone === 'green' ? 'positive' : game.tone
 
   return (
+    <LocalizedContent>
     <main className="library-page library-page--detail" aria-labelledby="game-title">
       <Link className="library-back" to="/biblioteca">
         <LibraryIcon name="back" /> Volver a la biblioteca
@@ -742,7 +759,7 @@ function DemoGameDetail({ gameId }) {
       <Card className="library-detail">
         <GameCover detail game={game} />
         <div className="library-detail__content">
-          <span className="library-overline">DETALLE DEL JUEGO · DEMO</span>
+          <span className="library-overline">DETALLE DEL JUEGO</span>
           <h1 id="game-title">{game.title}</h1>
           <div className="library-detail__badges">
             <Badge tone={statusTones[game.status]}>{game.statusLabel}</Badge>
@@ -759,10 +776,10 @@ function DemoGameDetail({ gameId }) {
             tone={progressTone}
             value={game.progress}
           />
-          <p className="library-detail__note">Los datos de este juego son ficticios y solo ilustran la experiencia de la demo.</p>
         </div>
       </Card>
     </main>
+    </LocalizedContent>
   )
 }
 
@@ -803,6 +820,7 @@ function ApiGameDetail({ gameId }) {
 
   if (status === 'loading') {
     return (
+      <LocalizedContent>
       <main className="library-page library-page--detail">
         <Link className="library-back" to="/biblioteca">
           <LibraryIcon name="back" /> Volver a la biblioteca
@@ -812,11 +830,13 @@ function ApiGameDetail({ gameId }) {
           Cargando detalle del juego…
         </div>
       </main>
+      </LocalizedContent>
     )
   }
 
   if (status === 'error' || !game) {
     return (
+      <LocalizedContent>
       <main className="library-page library-page--detail">
         <Link className="library-back" to="/biblioteca">
           <LibraryIcon name="back" /> Volver a la biblioteca
@@ -830,6 +850,7 @@ function ApiGameDetail({ gameId }) {
           </Link>
         </Card>
       </main>
+      </LocalizedContent>
     )
   }
 
@@ -837,6 +858,7 @@ function ApiGameDetail({ gameId }) {
   const platforms = getRelatedNames(game.plataformas)
 
   return (
+    <LocalizedContent>
     <main className="library-page library-page--detail" aria-labelledby="game-title">
       <Link className="library-back" to="/biblioteca">
         <LibraryIcon name="back" /> Volver a la biblioteca
@@ -885,6 +907,7 @@ function ApiGameDetail({ gameId }) {
         </div>
       </Card>
     </main>
+    </LocalizedContent>
   )
 }
 
@@ -899,16 +922,14 @@ function LibraryPage() {
   }
 
   return (
+    <LocalizedContent>
     <main className="library-page" aria-labelledby="library-title">
       <header className="library-header">
         <div>
           <span className="library-overline">VAULT // REPOSITORIO DE VIDEOJUEGOS</span>
           <h1 id="library-title">Biblioteca de videojuegos</h1>
-          <p>Explora el catálogo disponible y consulta tu progreso de demostración.</p>
+          <p>Explora el catálogo disponible y consulta tu progreso.</p>
         </div>
-        {view === 'collection' && (
-          <Badge className="library-header__demo" tone="cyan">DEMO · PROGRESO FICTICIO</Badge>
-        )}
       </header>
 
       <div className="library-view-switch" aria-label="Vistas de la biblioteca">
@@ -926,12 +947,13 @@ function LibraryPage() {
           onClick={() => setView('collection')}
           type="button"
         >
-          Mi colección <span>DEMO</span>
+          Mi colección
         </button>
       </div>
 
       {view === 'api' ? <ApiCatalog /> : <LibraryCatalog />}
     </main>
+    </LocalizedContent>
   )
 }
 

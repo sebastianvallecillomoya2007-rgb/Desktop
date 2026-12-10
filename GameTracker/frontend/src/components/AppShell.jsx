@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import Badge from './Badge.jsx'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { getCurrentUser } from '../services/authApi.js'
 import Brand from './Brand.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
+import SiteSettings from './SiteSettings.jsx'
 import './AppShell.css'
 
 const navigationSections = [
@@ -25,7 +27,18 @@ const navigationSections = [
   {
     label: 'SISTEMA',
     links: [
-      { to: '/admin', label: 'Administración', icon: 'settings' },
+      {
+        to: '/admin', label: 'Administración', icon: 'settings', end: false,
+        children: [
+          { to: '/admin', label: 'Resumen', end: true },
+          { to: '/admin/usuarios', label: 'Usuarios' },
+          { to: '/admin/reportes', label: 'Reportes' },
+          { to: '/admin/catalogo', label: 'Catálogo de juegos' },
+          { to: '/admin/comunidades', label: 'Comunidades' },
+          { to: '/admin/roles', label: 'Roles y permisos' },
+          { to: '/admin/actividad', label: 'Actividad' },
+        ],
+      },
     ],
   },
 ]
@@ -101,8 +114,25 @@ function NavigationIcon({ name }) {
 
 function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const navigate = useNavigate()
+  const [authState, setAuthState] = useState({ user: null, error: '' })
   const menuButtonRef = useRef(null)
+  const authUser = authState.user
+  const playerName = authUser?.nombre_usuario || authUser?.nombre || 'Player_07'
+  const playerInitials = playerName.slice(0, 2).toUpperCase()
   const wasMenuOpen = useRef(false)
+
+  useEffect(() => {
+    let active = true
+    getCurrentUser()
+      .then((user) => {
+        if (active) setAuthState({ user, error: '' })
+      })
+      .catch(() => {
+        if (active) setAuthState({ user: null, error: 'No se pudo verificar la sesión.' })
+      })
+    return () => { active = false }
+  }, [])
 
   useEffect(() => {
     if (wasMenuOpen.current && !menuOpen) {
@@ -129,6 +159,7 @@ function AppShell() {
   }
 
   return (
+    <LocalizedContent>
     <div className="app-shell">
       <button
         className={`app-overlay${menuOpen ? ' app-overlay--visible' : ''}`}
@@ -149,36 +180,65 @@ function AppShell() {
           id="app-navigation"
           aria-label="Navegación de la plataforma"
         >
-          {navigationSections.map((section) => (
+          {navigationSections
+            .filter((section) => section.label !== 'SISTEMA' || authUser?.rol === 'administrador')
+            .map((section) => (
             <div className="app-nav__section" key={section.label}>
               <span className="app-nav__heading">{section.label}</span>
               {section.links.map((item) => (
-                <NavLink
-                  className={({ isActive }) => [
-                    'app-nav__link',
-                    item.tone === 'magenta' ? 'app-nav__link--magenta' : '',
-                    isActive ? 'app-nav__link--active' : '',
-                  ].filter(Boolean).join(' ')}
-                  end={item.end}
-                  key={item.to}
-                  onClick={closeMenu}
-                  to={item.to}
-                >
-                  <NavigationIcon name={item.icon} />
-                  <span>{item.label}</span>
-                  {item.to === '/rankings' && (
-                    <span className="app-nav__signal" aria-label="Competitivo" />
+                <div className="app-nav__item-group" key={item.to}>
+                  <NavLink
+                    className={({ isActive }) => [
+                      'app-nav__link',
+                      item.tone === 'magenta' ? 'app-nav__link--magenta' : '',
+                      isActive ? 'app-nav__link--active' : '',
+                    ].filter(Boolean).join(' ')}
+                    end={item.end}
+                    onClick={closeMenu}
+                    to={item.to}
+                  >
+                    <NavigationIcon name={item.icon} />
+                    <span>{item.label}</span>
+                    {item.to === '/rankings' && <span className="app-nav__signal" aria-label="Competitivo" />}
+                  </NavLink>
+                  {item.children && authUser?.rol === 'administrador' && (
+                    <div className="app-nav__children" aria-label="Apartados de administración">
+                      {item.children.map((child) => (
+                        <NavLink
+                          className={({ isActive }) => `app-nav__child${isActive ? ' app-nav__child--active' : ''}`}
+                          end={child.end}
+                          key={child.to}
+                          onClick={closeMenu}
+                          to={child.to}
+                        >
+                          <span aria-hidden="true" />{child.label}
+                        </NavLink>
+                      ))}
+                    </div>
                   )}
-                </NavLink>
+                </div>
               ))}
             </div>
           ))}
         </nav>
 
-        <div className="app-sidebar__footer">
-          <Badge tone="cyan">API + DEMO</Badge>
-          <span>Catálogo desde API; progreso de demostración.</span>
-        </div>
+        <nav className="app-sidebar__account" aria-label="Acceso a tu cuenta">
+          <span>CUENTA</span>
+          {authState.error && (
+            <p className="app-sidebar__account-error" role="status">
+              {authState.error}
+            </p>
+          )}
+          {authUser ? (
+            <span className="app-sidebar__account-user">{playerName}</span>
+          ) : (
+            <>
+              <Link onClick={(event) => { event.preventDefault(); closeMenu(); navigate('/', { state: { openLogin: true } }) }} to="/">Iniciar sesión</Link>
+              <Link onClick={(event) => { event.preventDefault(); closeMenu(); navigate('/', { state: { openRegister: true } }) }} to="/">Crear cuenta</Link>
+            </>
+          )}
+        </nav>
+
       </aside>
 
       <div className="app-main">
@@ -205,9 +265,9 @@ function AppShell() {
             <span>GameTracker</span>
           </div>
           <div className="app-topbar__player">
-            <Badge tone="cyan">API + DEMO</Badge>
-            <span className="app-topbar__avatar" aria-hidden="true">P7</span>
-            <span className="app-topbar__player-name">Player_07</span>
+            <SiteSettings compact />
+            <span className="app-topbar__avatar" aria-hidden="true">{playerInitials}</span>
+            <span className="app-topbar__player-name">{playerName}</span>
           </div>
         </header>
 
@@ -219,6 +279,7 @@ function AppShell() {
         </div>
       </div>
     </div>
+    </LocalizedContent>
   )
 }
 

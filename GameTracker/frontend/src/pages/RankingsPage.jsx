@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import './RankingsPage.css'
 
 const players = [
@@ -72,6 +73,7 @@ function PodiumCard({ player, position, score, maximum }) {
   const placeTone = ['first', 'second', 'third'][position - 1]
 
   return (
+    <LocalizedContent>
     <Card className={`ranking-podium__card ranking-podium__card--${placeTone}`}>
       <span className="ranking-podium__place">0{position}</span>
       <span className="ranking-podium__avatar" aria-hidden="true">{player.initials}</span>
@@ -86,6 +88,7 @@ function PodiumCard({ player, position, score, maximum }) {
         <i style={{ width: `${(score / maximum) * 100}%` }} />
       </span>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -93,6 +96,7 @@ function RankingRow({ player, position, score, maximum }) {
   const isCurrentPlayer = player.id === 'player-07'
 
   return (
+    <LocalizedContent>
     <tr className={isCurrentPlayer ? 'ranking-row ranking-row--current' : 'ranking-row'}>
       <td className="ranking-row__position">
         <span>{String(position).padStart(2, '0')}</span>
@@ -115,6 +119,7 @@ function RankingRow({ player, position, score, maximum }) {
         </span>
       </td>
     </tr>
+    </LocalizedContent>
   )
 }
 
@@ -135,6 +140,7 @@ function RankingsPage() {
   ]
 
   return (
+    <LocalizedContent>
     <main className="rankings-page" aria-labelledby="rankings-title">
       <header className="rankings-header">
         <div>
@@ -142,7 +148,6 @@ function RankingsPage() {
           <h1 id="rankings-title">Rankings</h1>
           <p>Compara tu progreso con la comunidad y sigue subiendo posiciones.</p>
         </div>
-        <Badge tone="magenta">DEMO · CLASIFICACIÓN FICTICIA</Badge>
       </header>
 
       <section className="rankings-controls" aria-label="Filtros de clasificación">
@@ -150,7 +155,7 @@ function RankingsPage() {
           <span className="rankings-controls__signal" aria-hidden="true" />
           <div>
             <strong>Clasificación de jugadores</strong>
-            <span>Actualizada ahora · Datos de ejemplo</span>
+            <span>Actualizada ahora</span>
           </div>
         </div>
         <label>
@@ -204,7 +209,7 @@ function RankingsPage() {
                 : `Clasificación ${period === 'week' ? 'semanal' : 'mensual'}`}
             </h2>
           </div>
-          <span>{rankedPlayers.length} jugadores <span aria-hidden="true">·</span> Modo demo</span>
+          <span>{rankedPlayers.length} jugadores</span>
         </div>
         <div className="rankings-table-scroll" role="region" aria-label="Tabla de clasificación; desplaza horizontalmente si es necesario" tabIndex="0">
           <table>
@@ -230,9 +235,9 @@ function RankingsPage() {
             </tbody>
           </table>
         </div>
-        <p className="rankings-footnote">Los puntajes, jugadores y posiciones son datos ficticios creados para la demo.</p>
       </Card>
     </main>
+    </LocalizedContent>
   )
 }
 

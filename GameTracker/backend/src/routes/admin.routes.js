@@ -2,7 +2,8 @@ const express = require("express");
 const pool = require("../config/db");
 const {
     authenticate,
-    authorizePermission
+    authorizePermission,
+    authorize
 } = require("../middleware/auth.middleware");
 
 const router = express.Router();
@@ -20,7 +21,36 @@ async function registrarActividad(conexion, usuarioId, accion, descripcion, ip) 
     );
 }
 
-router.use(authenticate);
+router.use(authenticate, authorize("administrador"));
+
+router.get(
+    "/resumen",
+    authorizePermission("gestionar_usuarios"),
+    async (req, res) => {
+        try {
+            const [[usuarios]] = await pool.execute(
+                `SELECT COUNT(*) AS total_usuarios,
+                        COALESCE(SUM(estado = 'activo'), 0) AS usuarios_activos
+                 FROM usuarios`
+            );
+            const [[reportes]] = await pool.execute(
+                "SELECT COUNT(*) AS reportes_pendientes FROM reportes WHERE estado = 'pendiente'"
+            );
+            const [[juegos]] = await pool.execute(
+                "SELECT COUNT(*) AS total_juegos FROM videojuegos"
+            );
+            res.json({
+                total_usuarios: Number(usuarios.total_usuarios),
+                usuarios_activos: Number(usuarios.usuarios_activos),
+                reportes_pendientes: Number(reportes.reportes_pendientes),
+                total_juegos: Number(juegos.total_juegos)
+            });
+        } catch (error) {
+            console.error("Error al consultar el resumen administrativo:", error.message);
+            res.status(500).json({ error: "No se pudo cargar el resumen administrativo" });
+        }
+    }
+);
 
 router.get(
     "/usuarios",
@@ -295,6 +325,24 @@ router.get(
         } catch (error) {
             console.error("Error al consultar roles:", error.message);
             res.status(500).json({ error: "No se pudieron consultar los roles" });
+        }
+    }
+);
+
+router.get(
+    "/permisos",
+    authorizePermission("gestionar_roles"),
+    async (req, res) => {
+        try {
+            const [permisos] = await pool.execute(
+                `SELECT id, nombre, descripcion, modulo
+                 FROM permisos
+                 ORDER BY modulo, nombre`
+            );
+            res.json({ total: permisos.length, permisos });
+        } catch (error) {
+            console.error("Error al consultar permisos:", error.message);
+            res.status(500).json({ error: "No se pudieron consultar los permisos" });
         }
     }
 );

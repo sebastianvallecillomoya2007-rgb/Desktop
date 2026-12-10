@@ -102,28 +102,28 @@
   width: 130px;
   height: 130px;
   border-radius: 50%;
-  background: var(--metric-glow, rgb(0 245 255 / 5%));
+  background: var(--metric-glow, color-mix(in srgb, var(--color-cyan) 5%, transparent));
   filter: blur(28px);
   content: '';
   pointer-events: none;
 }
 
 .dashboard-metric:hover {
-  border-color: var(--metric-border, rgb(0 245 255 / 35%));
+  border-color: var(--metric-border, color-mix(in srgb, var(--color-cyan) 35%, transparent));
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
 
 .dashboard-metric--cyan {
   --metric-color: var(--color-cyan);
-  --metric-border: rgb(0 245 255 / 36%);
-  --metric-glow: rgb(0 245 255 / 8%);
+  --metric-border: color-mix(in srgb, var(--color-cyan) 36%, transparent);
+  --metric-glow: color-mix(in srgb, var(--color-cyan) 8%, transparent);
 }
 
 .dashboard-metric--purple {
   --metric-color: var(--color-purple);
-  --metric-border: rgb(139 92 246 / 40%);
-  --metric-glow: rgb(139 92 246 / 9%);
+  --metric-border: color-mix(in srgb, var(--color-purple) 40%, transparent);
+  --metric-glow: color-mix(in srgb, var(--color-purple) 9%, transparent);
 }
 
 .dashboard-metric--green {
@@ -292,7 +292,7 @@
 }
 
 .dashboard-period select:hover {
-  border-color: rgb(0 245 255 / 36%);
+  border-color: color-mix(in srgb, var(--color-cyan) 36%, transparent);
 }
 
 .dashboard-period select:focus-visible {
@@ -381,9 +381,9 @@
   width: min(100%, 30px);
   height: var(--bar-height);
   min-height: 8px;
-  border: 1px solid rgb(0 245 255 / 28%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 28%, transparent);
   border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, rgb(0 245 255 / 78%), rgb(0 245 255 / 16%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-cyan) 78%, transparent), color-mix(in srgb, var(--color-cyan) 16%, transparent));
   box-shadow: inset 0 1px rgb(241 245 249 / 10%);
   transform-origin: bottom;
   animation: dashboard-bar-rise 620ms calc(var(--bar-index, 0) * 45ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -393,8 +393,8 @@
 }
 
 .dashboard-chart__bar--peak {
-  border-color: rgb(139 92 246 / 54%);
-  background: linear-gradient(180deg, rgb(139 92 246 / 86%), rgb(139 92 246 / 22%));
+  border-color: color-mix(in srgb, var(--color-purple) 54%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-purple) 86%, transparent), color-mix(in srgb, var(--color-purple) 22%, transparent));
 }
 
 .dashboard-chart__column small {
@@ -424,7 +424,7 @@
   height: 7px;
   border-radius: 2px;
   background: var(--color-cyan);
-  box-shadow: 0 0 8px rgb(0 245 255 / 25%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-cyan) 25%, transparent);
 }
 
 .dashboard-goals {
@@ -506,9 +506,9 @@
   width: 48px;
   height: 62px;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 25%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 25%, transparent);
   border-radius: 8px 3px 8px 3px;
-  background: linear-gradient(145deg, rgb(0 245 255 / 19%), rgb(25 34 53 / 90%));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-cyan) 19%, transparent), rgb(25 34 53 / 90%));
   color: var(--color-cyan);
   font-family: var(--font-display);
   font-size: 0.79rem;
@@ -520,34 +520,34 @@
 }
 
 .dashboard-game--magenta .dashboard-game__cover {
-  border-color: rgb(255 43 214 / 27%);
-  background: linear-gradient(145deg, rgb(255 43 214 / 15%), rgb(25 34 53 / 90%));
+  border-color: color-mix(in srgb, var(--color-magenta) 27%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-magenta) 15%, transparent), rgb(25 34 53 / 90%));
   color: var(--color-magenta);
 }
 
 .dashboard-game--purple .dashboard-game__cover {
-  border-color: rgb(139 92 246 / 30%);
-  background: linear-gradient(145deg, rgb(139 92 246 / 19%), rgb(25 34 53 / 90%));
+  border-color: color-mix(in srgb, var(--color-purple) 30%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-purple) 19%, transparent), rgb(25 34 53 / 90%));
   color: var(--color-purple);
 }
 
 .dashboard-game:hover .dashboard-game__cover,
 .dashboard-game:focus-visible .dashboard-game__cover {
-  border-color: rgb(0 245 255 / 58%);
-  box-shadow: 0 0 18px rgb(0 245 255 / 12%);
+  border-color: color-mix(in srgb, var(--color-cyan) 58%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-cyan) 12%, transparent);
   transform: translateY(-2px) rotate(-2deg);
 }
 
 .dashboard-game--magenta:hover .dashboard-game__cover,
 .dashboard-game--magenta:focus-visible .dashboard-game__cover {
-  border-color: rgb(255 43 214 / 60%);
-  box-shadow: 0 0 18px rgb(255 43 214 / 12%);
+  border-color: color-mix(in srgb, var(--color-magenta) 60%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-magenta) 12%, transparent);
 }
 
 .dashboard-game--purple:hover .dashboard-game__cover,
 .dashboard-game--purple:focus-visible .dashboard-game__cover {
-  border-color: rgb(139 92 246 / 60%);
-  box-shadow: 0 0 18px rgb(139 92 246 / 12%);
+  border-color: color-mix(in srgb, var(--color-purple) 60%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-purple) 12%, transparent);
 }
 
 .dashboard-game:focus-visible {
@@ -693,10 +693,10 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 23%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 23%, transparent);
   border-radius: 9px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 6%);
+  background: color-mix(in srgb, var(--color-cyan) 6%, transparent);
 }
 
 .dashboard-recent__icon svg {
@@ -711,9 +711,9 @@
 }
 
 .dashboard-recent__item--purple .dashboard-recent__icon {
-  border-color: rgb(139 92 246 / 25%);
+  border-color: color-mix(in srgb, var(--color-purple) 25%, transparent);
   color: var(--color-purple);
-  background: rgb(139 92 246 / 7%);
+  background: color-mix(in srgb, var(--color-purple) 7%, transparent);
 }
 
 .dashboard-recent__item strong {

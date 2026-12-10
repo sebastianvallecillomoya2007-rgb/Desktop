@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import './CommunityPage.css'
 
 const initialPosts = [
@@ -84,12 +85,13 @@ function CommunityPost({ post, onLike, onToggleComments, onAddComment, isComment
   }
 
   return (
+    <LocalizedContent>
     <Card className="community-post">
       <header className="community-post__header">
         <span className="community-avatar" aria-hidden="true">{post.initials}</span>
         <div className="community-post__author">
           <strong>{post.author}</strong>
-          <span>{post.time} <span aria-hidden="true">·</span> Demo</span>
+          <span>{post.time}</span>
         </div>
         <Badge tone={post.type === 'achievement' ? 'positive' : post.type === 'session' ? 'cyan' : 'purple'}>
           {post.game}
@@ -144,6 +146,7 @@ function CommunityPost({ post, onLike, onToggleComments, onAddComment, isComment
         </div>
       )}
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -184,7 +187,7 @@ function CommunityPage() {
     }
     setPosts((current) => [newPost, ...current])
     setPostText('')
-    setFeedback('Publicación añadida a esta sesión de demostración.')
+    setFeedback('Publicación añadida.')
   }
 
   function handleLike(postId) {
@@ -218,7 +221,7 @@ function CommunityPage() {
         : post
     )))
     setCommentDraft('')
-    setFeedback('Comentario añadido a esta sesión de demostración.')
+    setFeedback('Comentario añadido.')
   }
 
   function toggleGroup(groupId) {
@@ -241,6 +244,7 @@ function CommunityPage() {
   }
 
   return (
+    <LocalizedContent>
     <main className="community-page" aria-labelledby="community-title">
       <header className="community-header">
         <div>
@@ -248,7 +252,7 @@ function CommunityPage() {
           <h1 id="community-title">Comunidad</h1>
           <p>Un espacio para celebrar tus partidas y descubrir nuevas ideas.</p>
         </div>
-        <Badge tone="cyan">COMUNIDAD DEMO</Badge>
+        <Badge tone="cyan">TU COMUNIDAD</Badge>
       </header>
 
       <div className="community-layout">
@@ -288,7 +292,7 @@ function CommunityPage() {
               <span className="community-overline">LO QUE ESTÁ PASANDO</span>
               <h2>Actividad de la comunidad</h2>
             </div>
-            <span>{posts.length} publicaciones <span aria-hidden="true">·</span> Demo</span>
+            <span>{posts.length} publicaciones</span>
           </div>
 
           <div className="community-feed__filters" role="group" aria-label="Filtrar publicaciones">
@@ -353,7 +357,6 @@ function CommunityPage() {
                 </li>
               ))}
             </ul>
-            <p className="community-panel-note">Perfiles y presencia ficticios para la demo.</p>
           </Card>
 
           <Card className="community-side-panel">
@@ -373,7 +376,7 @@ function CommunityPage() {
                   <span className="community-group__copy">
                     <strong>{group.name}</strong>
                     <small>{group.description}</small>
-                    <small>{group.members} jugadores · Demo</small>
+                    <small>{group.members} jugadores</small>
                   </span>
                   <button
                     aria-label={`${group.joined ? 'Salir de' : 'Unirse a'} ${group.name}`}
@@ -420,11 +423,11 @@ function CommunityPage() {
                 )
               })}
             </ul>
-            <p className="community-panel-note">Notificaciones de muestra; no se envían avisos reales.</p>
           </Card>
         </aside>
       </div>
     </main>
+    </LocalizedContent>
   )
 }
 

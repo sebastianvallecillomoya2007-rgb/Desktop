@@ -3,6 +3,8 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const { randomUUID } = require("node:crypto");
+const fs = require("node:fs/promises");
+const path = require("node:path");
 const pool = require("../config/db");
 const { authenticate } = require("../middleware/auth.middleware");
 const { getJwtSecret, hashTokenId } = require("../utils/jwt");
@@ -18,6 +20,8 @@ const registroLimiter = rateLimit({
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
+    // A successful sign-in should not consume the failed-attempt allowance.
+    skipSuccessfulRequests: true,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: { error: "Demasiados intentos de inicio de sesión. Intenta más tarde." }
@@ -93,6 +97,7 @@ function publicarUsuario(usuario) {
         nombre_usuario: usuario.nombre_usuario,
         correo: usuario.correo,
         foto_perfil: usuario.foto_perfil,
+        banner_perfil: usuario.banner_perfil,
         biografia: usuario.biografia,
         rol: usuario.rol,
         estado: usuario.estado
@@ -153,7 +158,8 @@ router.post("/registro", registroLimiter, async (req, res) => {
 
         const [usuarios] = await pool.execute(
             `SELECT u.id, u.nombre, u.nombre_usuario, u.correo,
-                    u.foto_perfil, u.biografia, u.estado, r.nombre AS rol
+                    u.foto_perfil, u.banner_perfil, u.biografia,
+                    u.estado, r.nombre AS rol
              FROM usuarios u
              JOIN roles r ON r.id = u.rol_id
              WHERE u.id = ?`,
@@ -206,7 +212,7 @@ router.post("/login", loginLimiter, async (req, res) => {
     try {
         const [usuarios] = await pool.execute(
             `SELECT u.id, u.nombre, u.nombre_usuario, u.correo,
-                    u.password_hash, u.foto_perfil, u.biografia,
+                    u.password_hash, u.foto_perfil, u.banner_perfil, u.biografia,
                     u.estado, r.nombre AS rol
              FROM usuarios u
              JOIN roles r ON r.id = u.rol_id
@@ -273,6 +279,9 @@ router.patch("/perfil", authenticate, async (req, res) => {
     const fotoPerfil = typeof req.body.foto_perfil === "string"
         ? req.body.foto_perfil.trim()
         : undefined;
+    const bannerPerfil = typeof req.body.banner_perfil === "string"
+        ? req.body.banner_perfil.trim()
+        : undefined;
     const biografia = typeof req.body.biografia === "string"
         ? req.body.biografia.trim()
         : undefined;
@@ -293,6 +302,12 @@ router.patch("/perfil", authenticate, async (req, res) => {
             error: "La foto de perfil debe usar una URL HTTP o HTTPS válida"
         });
     }
+    if (bannerPerfil !== undefined && bannerPerfil.length > 500) {
+        return res.status(400).json({ error: "La URL del banner no puede superar 500 caracteres" });
+    }
+    if (bannerPerfil && !validarUrlWeb(bannerPerfil)) {
+        return res.status(400).json({ error: "El banner debe usar una URL HTTP o HTTPS válida" });
+    }
 
     if (biografia !== undefined && biografia.length > 10000) {
         return res.status(400).json({
@@ -303,6 +318,7 @@ router.patch("/perfil", authenticate, async (req, res) => {
     if (
         nombre === undefined &&
         fotoPerfil === undefined &&
+        bannerPerfil === undefined &&
         biografia === undefined
     ) {
         return res.status(400).json({
@@ -315,11 +331,13 @@ router.patch("/perfil", authenticate, async (req, res) => {
             `UPDATE usuarios
              SET nombre = COALESCE(?, nombre),
                  foto_perfil = COALESCE(?, foto_perfil),
+                 banner_perfil = COALESCE(?, banner_perfil),
                  biografia = COALESCE(?, biografia)
              WHERE id = ?`,
             [
                 nombre ?? null,
                 fotoPerfil ?? null,
+                bannerPerfil ?? null,
                 biografia ?? null,
                 req.usuario.id
             ]
@@ -327,7 +345,8 @@ router.patch("/perfil", authenticate, async (req, res) => {
 
         const [usuarios] = await pool.execute(
             `SELECT u.id, u.nombre, u.nombre_usuario, u.correo,
-                    u.foto_perfil, u.biografia, u.estado, r.nombre AS rol
+                    u.foto_perfil, u.banner_perfil, u.biografia,
+                    u.estado, r.nombre AS rol
              FROM usuarios u
              JOIN roles r ON r.id = u.rol_id
              WHERE u.id = ?`,
@@ -345,6 +364,71 @@ router.patch("/perfil", authenticate, async (req, res) => {
         });
     }
 });
+
+router.post(
+    "/perfil/imagen/:tipo",
+    authenticate,
+    express.raw({ type: ["image/jpeg", "image/png", "image/webp"], limit: "5mb" }),
+    async (req, res) => {
+        const imageTypes = {
+            "image/jpeg": { extension: "jpg", field: "foto_perfil" },
+            "image/png": { extension: "png", field: "foto_perfil" },
+            "image/webp": { extension: "webp", field: "foto_perfil" },
+        };
+        const type = req.params.tipo === "banner" ? "banner" : "foto";
+        const contentType = req.get("Content-Type")?.split(";")[0].trim().toLowerCase();
+        const imageType = imageTypes[contentType];
+        const buffer = req.body;
+
+        if (!Buffer.isBuffer(buffer) || buffer.length === 0 || buffer.length > 5 * 1024 * 1024 || !imageType) {
+            return res.status(400).json({ error: "Selecciona una imagen JPG, PNG o WebP de hasta 5 MB" });
+        }
+
+        const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+        const isPng = buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+        const isWebp = buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP";
+        if ((contentType === "image/jpeg" && !isJpeg) ||
+            (contentType === "image/png" && !isPng) ||
+            (contentType === "image/webp" && !isWebp)) {
+            return res.status(400).json({ error: "El archivo no coincide con su tipo de imagen" });
+        }
+
+        const field = type === "banner" ? "banner_perfil" : imageType.field;
+        const uploadDirectory = path.join(__dirname, "..", "..", "uploads", "profiles");
+        const filename = `${req.usuario.id}-${randomUUID()}.${imageType.extension}`;
+        const diskPath = path.join(uploadDirectory, filename);
+        const publicPath = `/uploads/profile/${filename}`;
+
+        try {
+            await fs.mkdir(uploadDirectory, { recursive: true });
+            await fs.writeFile(diskPath, buffer, { flag: "wx", mode: 0o644 });
+            const [[previousImage]] = await pool.execute(
+                `SELECT ${field} AS image_path FROM usuarios WHERE id = ?`,
+                [req.usuario.id]
+            );
+            await pool.execute(`UPDATE usuarios SET ${field} = ? WHERE id = ?`, [publicPath, req.usuario.id]);
+            if (previousImage?.image_path?.startsWith("/uploads/profile/")) {
+                const previousDiskPath = path.join(uploadDirectory, path.basename(previousImage.image_path));
+                if (path.dirname(previousDiskPath) === uploadDirectory) {
+                    await fs.unlink(previousDiskPath).catch(() => {});
+                }
+            }
+            const [usuarios] = await pool.execute(
+                `SELECT u.id, u.nombre, u.nombre_usuario, u.correo,
+                        u.foto_perfil, u.banner_perfil, u.biografia, u.estado,
+                        r.nombre AS rol
+                 FROM usuarios u JOIN roles r ON r.id = u.rol_id
+                 WHERE u.id = ?`,
+                [req.usuario.id]
+            );
+            res.json({ mensaje: "Imagen de perfil actualizada", usuario: publicarUsuario(usuarios[0]) });
+        } catch (error) {
+            await fs.unlink(diskPath).catch(() => {});
+            console.error("Error al guardar imagen de perfil:", error.message);
+            res.status(500).json({ error: "No se pudo guardar la imagen" });
+        }
+    }
+);
 
 router.patch("/cambiar-password", authenticate, async (req, res) => {
     const passwordActual = typeof req.body.password_actual === "string"

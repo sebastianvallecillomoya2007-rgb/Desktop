@@ -6,6 +6,7 @@ html {
   min-width: 320px;
   background: var(--color-background);
   scroll-behavior: smooth;
+  font-size: 100%;
 }
 
 body {
@@ -15,12 +16,13 @@ body {
   color: var(--color-text-primary);
   background-color: var(--color-background);
   background-image:
-    radial-gradient(ellipse at 12% 8%, rgb(0 245 255 / 5%), transparent 34rem),
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--color-purple) 9%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 88% 18%, color-mix(in srgb, var(--color-cyan) 4%, transparent), transparent 38rem),
     linear-gradient(rgb(38 52 75 / 14%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(38 52 75 / 14%) 1px, transparent 1px);
-  background-size: auto, 40px 40px, 40px 40px;
+  background-size: auto, auto, 40px 40px, 40px 40px;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -79,7 +81,7 @@ h4 {
 
 ::selection {
   color: var(--color-background);
-  background: var(--color-cyan);
+  background: var(--color-purple);
 }
 
 :focus-visible {
@@ -96,4 +98,98 @@ h4 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+html.user-reduced-motion *,
+html.user-reduced-motion *::before,
+html.user-reduced-motion *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+html[data-theme='light'] body {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--color-purple) 6%, transparent), transparent 34rem),
+    radial-gradient(ellipse at 88% 18%, rgb(0 100 180 / 5%), transparent 38rem),
+    linear-gradient(rgb(38 52 75 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(38 52 75 / 6%) 1px, transparent 1px);
+}
+
+html[data-theme='light'] .card,
+html[data-theme='light'] .auth-card,
+html[data-theme='light'] [class*='__panel'],
+html[data-theme='light'] [class$='-panel'] {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+html[data-theme='light'] .site-header,
+html[data-theme='light'] .auth-header,
+html[data-theme='light'] .app-topbar {
+  border-color: var(--color-border);
+  background: rgb(255 255 255 / 92%);
+}
+
+html[data-theme='light'] .app-sidebar {
+  border-color: var(--color-border);
+  background: linear-gradient(180deg, #fff, #edf2f9);
+}
+
+html[data-theme='light'] .site-nav {
+  border-color: var(--color-border);
+  background: rgb(255 255 255 / 98%);
+}
+
+html[data-theme='light'] .app-nav__link:hover,
+html[data-theme='light'] .site-nav a:hover {
+  background: color-mix(in srgb, var(--color-purple) 9%, transparent);
+}
+
+html[data-theme='light'] .auth-shell {
+  background:
+    radial-gradient(ellipse at 18% 44%, rgb(0 130 170 / 5%), transparent 37%),
+    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--color-purple) 7%, transparent), transparent 34%),
+    var(--color-background);
+}
+
+html[data-theme='light'] .auth-story__features li,
+html[data-theme='light'] .app-topbar__player-name {
+  color: var(--color-text-primary);
+}
+
+html[data-theme='light'] input,
+html[data-theme='light'] select,
+html[data-theme='light'] textarea {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+}
+
+html[data-high-contrast='true'] :focus-visible {
+  outline-width: 3px;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 5px var(--color-cyan);
+}
+
+html[data-underline-links='true'] a:not(.brand):not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+html[data-enhanced-focus='true'] :focus-visible {
+  outline-width: 3px;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 5px var(--color-cyan);
+}
+
+html[data-color-blind-safe='true'] .badge--positive {
+  border-style: double;
+}
+
+html[data-color-blind-safe='true'] .app-nav__signal {
+  border-radius: 1px;
+  transform: rotate(45deg);
 }

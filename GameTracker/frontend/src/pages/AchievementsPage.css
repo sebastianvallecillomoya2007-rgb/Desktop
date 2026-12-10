@@ -57,7 +57,7 @@
 
 .achievements-summary__primary {
   background:
-    radial-gradient(ellipse at 82% 10%, rgb(0 245 255 / 9%), transparent 48%),
+    radial-gradient(ellipse at 82% 10%, color-mix(in srgb, var(--color-cyan) 9%, transparent), transparent 48%),
     linear-gradient(145deg, rgb(17 23 37 / 98%), rgb(17 23 37 / 82%));
 }
 
@@ -106,7 +106,7 @@
   width: 70%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-cyan), rgb(0 245 255 / 46%));
+  background: linear-gradient(90deg, var(--color-cyan), color-mix(in srgb, var(--color-cyan) 46%, transparent));
 }
 
 .achievements-summary__stat {
@@ -121,7 +121,7 @@
   width: 120px;
   height: 110px;
   border-radius: 50%;
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   content: '';
   filter: blur(28px);
 }
@@ -132,7 +132,7 @@
 }
 
 .achievements-summary__stat--purple::after {
-  background: rgb(139 92 246 / 10%);
+  background: color-mix(in srgb, var(--color-purple) 10%, transparent);
 }
 
 .achievements-summary__stat--purple > strong {
@@ -165,9 +165,9 @@
 }
 
 .achievements-jump a:hover {
-  border-color: rgb(0 245 255 / 42%);
+  border-color: color-mix(in srgb, var(--color-cyan) 42%, transparent);
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 6%);
+  background: color-mix(in srgb, var(--color-cyan) 6%, transparent);
 }
 
 .achievements-jump a span {
@@ -235,9 +235,9 @@
 }
 
 .achievement-filter--active {
-  border-color: rgb(0 245 255 / 34%);
+  border-color: color-mix(in srgb, var(--color-cyan) 34%, transparent);
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
 }
 
 .achievement-goals-grid,
@@ -262,7 +262,7 @@
 
 .achievement-goal:hover,
 .achievement-card:hover {
-  border-color: rgb(0 245 255 / 34%);
+  border-color: color-mix(in srgb, var(--color-cyan) 34%, transparent);
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
@@ -293,7 +293,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--color-cyan);
-  box-shadow: 0 0 8px rgb(0 245 255 / 36%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-cyan) 36%, transparent);
 }
 
 .achievement-goal h3,
@@ -340,13 +340,13 @@
 
 .achievement-goal--cyan {
   background:
-    linear-gradient(140deg, rgb(0 245 255 / 4%), transparent 55%),
+    linear-gradient(140deg, color-mix(in srgb, var(--color-cyan) 4%, transparent), transparent 55%),
     linear-gradient(145deg, rgb(17 23 37 / 96%), rgb(17 23 37 / 84%));
 }
 
 .achievement-goal--magenta {
   background:
-    linear-gradient(140deg, rgb(255 43 214 / 4%), transparent 55%),
+    linear-gradient(140deg, color-mix(in srgb, var(--color-magenta) 4%, transparent), transparent 55%),
     linear-gradient(145deg, rgb(17 23 37 / 96%), rgb(17 23 37 / 84%));
 }
 
@@ -386,9 +386,9 @@
 }
 
 .achievement-card--unlocked {
-  border-color: rgb(0 245 255 / 20%);
+  border-color: color-mix(in srgb, var(--color-cyan) 20%, transparent);
   background:
-    radial-gradient(ellipse at 95% 0%, rgb(0 245 255 / 6%), transparent 48%),
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--color-cyan) 6%, transparent), transparent 48%),
     linear-gradient(145deg, rgb(17 23 37 / 96%), rgb(17 23 37 / 84%));
 }
 
@@ -416,10 +416,10 @@
   height: 44px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 30%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, transparent);
   border-radius: 14px 5px 14px 5px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 8%);
+  background: color-mix(in srgb, var(--color-cyan) 8%, transparent);
   font-family: var(--font-display);
   font-size: 0.77rem;
   font-weight: 700;
@@ -427,15 +427,15 @@
 }
 
 .achievement-seal--purple {
-  border-color: rgb(139 92 246 / 38%);
+  border-color: color-mix(in srgb, var(--color-purple) 38%, transparent);
   color: var(--color-purple);
-  background: rgb(139 92 246 / 9%);
+  background: color-mix(in srgb, var(--color-purple) 9%, transparent);
 }
 
 .achievement-seal--magenta {
-  border-color: rgb(255 43 214 / 34%);
+  border-color: color-mix(in srgb, var(--color-magenta) 34%, transparent);
   color: var(--color-magenta);
-  background: rgb(255 43 214 / 8%);
+  background: color-mix(in srgb, var(--color-magenta) 8%, transparent);
 }
 
 .achievement-seal--positive,

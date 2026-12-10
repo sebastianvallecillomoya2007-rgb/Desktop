@@ -109,7 +109,7 @@
 }
 
 .library-search:focus-within {
-  border-color: rgb(0 245 255 / 54%);
+  border-color: color-mix(in srgb, var(--color-cyan) 54%, transparent);
   box-shadow: var(--shadow-focus);
 }
 
@@ -162,7 +162,7 @@
 }
 
 .library-filters select:hover {
-  border-color: rgb(0 245 255 / 36%);
+  border-color: color-mix(in srgb, var(--color-cyan) 36%, transparent);
 }
 
 .library-filters select:focus-visible {
@@ -225,7 +225,7 @@
 
 .library-game-card:hover,
 .library-game-card:focus-within {
-  border-color: rgb(0 245 255 / 36%);
+  border-color: color-mix(in srgb, var(--color-cyan) 36%, transparent);
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
@@ -246,7 +246,7 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 68% 28%, rgb(0 245 255 / 24%), transparent 42%),
+    radial-gradient(ellipse at 68% 28%, color-mix(in srgb, var(--color-cyan) 24%, transparent), transparent 42%),
     linear-gradient(135deg, #192235, #080b12 78%);
   isolation: isolate;
 }
@@ -254,14 +254,14 @@
 .library-cover--magenta {
   --cover-color: var(--color-magenta);
   background:
-    radial-gradient(ellipse at 68% 28%, rgb(255 43 214 / 23%), transparent 42%),
+    radial-gradient(ellipse at 68% 28%, color-mix(in srgb, var(--color-magenta) 23%, transparent), transparent 42%),
     linear-gradient(135deg, #192235, #080b12 78%);
 }
 
 .library-cover--purple {
   --cover-color: var(--color-purple);
   background:
-    radial-gradient(ellipse at 68% 28%, rgb(139 92 246 / 25%), transparent 42%),
+    radial-gradient(ellipse at 68% 28%, color-mix(in srgb, var(--color-purple) 25%, transparent), transparent 42%),
     linear-gradient(135deg, #192235, #080b12 78%);
 }
 
@@ -311,7 +311,7 @@
   font-weight: 700;
   letter-spacing: -0.1em;
   line-height: 1;
-  text-shadow: 0 0 28px rgb(0 245 255 / 13%);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--color-cyan) 13%, transparent);
 }
 
 .library-cover__caption {
@@ -333,7 +333,7 @@
   align-items: center;
   gap: 5px;
   padding: 7px 10px;
-  border: 1px solid rgb(0 245 255 / 38%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 38%, transparent);
   border-radius: var(--radius-pill);
   color: var(--color-text-primary);
   background: rgb(8 11 18 / 88%);
@@ -429,9 +429,9 @@
 
 .library-pagination button:hover:not(:disabled),
 .library-pagination button[aria-current="page"] {
-  border-color: rgb(0 245 255 / 48%);
+  border-color: color-mix(in srgb, var(--color-cyan) 48%, transparent);
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 8%);
+  background: color-mix(in srgb, var(--color-cyan) 8%, transparent);
 }
 
 .library-pagination button:disabled {
@@ -455,10 +455,10 @@
   height: 44px;
   margin-bottom: 16px;
   place-items: center;
-  border: 1px solid rgb(0 245 255 / 32%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 32%, transparent);
   border-radius: 13px 5px 13px 5px;
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 7%);
+  background: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
@@ -771,9 +771,9 @@
 }
 
 .library-view-switch .library-view-switch__active {
-  border-color: rgb(0 245 255 / 28%);
+  border-color: color-mix(in srgb, var(--color-cyan) 28%, transparent);
   color: var(--color-cyan);
-  background: rgb(0 245 255 / 9%);
+  background: color-mix(in srgb, var(--color-cyan) 9%, transparent);
 }
 
 .library-view-switch button span {
@@ -806,7 +806,7 @@
   border: var(--border-subtle);
   border-radius: 6px;
   background:
-    linear-gradient(90deg, rgb(0 245 255 / 3%), transparent 58%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-cyan) 3%, transparent), transparent 58%),
     var(--color-surface);
 }
 
@@ -842,7 +842,7 @@
   place-items: center;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgb(0 245 255 / 9%), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-cyan) 9%, transparent), transparent 55%),
     linear-gradient(135deg, #192235, #080b12 78%);
   isolation: isolate;
 }
@@ -876,7 +876,7 @@
   font-size: clamp(2.4rem, 4vw, 3.8rem);
   font-weight: 700;
   letter-spacing: -0.08em;
-  text-shadow: 0 0 24px rgb(0 245 255 / 28%);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--color-cyan) 28%, transparent);
 }
 
 .library-api-cover__source {
@@ -885,7 +885,7 @@
   right: 9px;
   bottom: 8px;
   padding: 4px 6px;
-  border: 1px solid rgb(0 245 255 / 30%);
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, transparent);
   color: var(--color-cyan);
   background: rgb(8 11 18 / 82%);
   font-family: var(--font-display);
@@ -921,7 +921,7 @@
 .library-api__spinner {
   width: 17px;
   height: 17px;
-  border: 2px solid rgb(0 245 255 / 20%);
+  border: 2px solid color-mix(in srgb, var(--color-cyan) 20%, transparent);
   border-top-color: var(--color-cyan);
   border-radius: 50%;
   animation: library-api-spin 700ms linear infinite;

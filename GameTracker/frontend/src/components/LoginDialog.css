@@ -1,0 +1,90 @@
+.login-dialog-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+  background: rgb(3 6 13 / 78%);
+  backdrop-filter: blur(12px);
+  animation: login-dialog-backdrop-in 180ms ease-out both;
+}
+
+.login-dialog {
+  position: relative;
+  width: min(100%, 500px);
+  margin: auto;
+  animation: login-dialog-in 200ms ease-out both;
+}
+
+.login-dialog .auth-card {
+  padding-top: 42px;
+}
+
+.login-dialog__close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-surface-secondary) 82%, transparent);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.login-dialog__close:hover {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, var(--color-border));
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+}
+
+.login-dialog__close:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+.login-dialog__close span {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@keyframes login-dialog-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes login-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .login-dialog-backdrop {
+    align-items: start;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-dialog-backdrop,
+  .login-dialog {
+    animation: none;
+  }
+}

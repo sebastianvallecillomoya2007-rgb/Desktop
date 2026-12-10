@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import AuthLayout from '../components/AuthLayout.jsx'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import FormField from '../components/FormField.jsx'
 import PasswordField from '../components/PasswordField.jsx'
+import { registerUser } from '../services/authApi.js'
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -19,7 +18,7 @@ function getPasswordChecks(password) {
   ]
 }
 
-function RegisterPage() {
+function RegisterPage({ onLogin, onSuccess }) {
   const [values, setValues] = useState({
     username: '',
     email: '',
@@ -28,7 +27,7 @@ function RegisterPage() {
     acceptedTerms: false,
   })
   const [errors, setErrors] = useState({})
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const passwordChecks = getPasswordChecks(values.password)
   const passwordStrength = passwordChecks.filter((check) => check.met).length
   const passwordStrengthLabels = ['Sin evaluar', 'Básica', 'En progreso', 'Buena', 'Muy buena']
@@ -38,12 +37,12 @@ function RegisterPage() {
     setErrors((current) => ({
       ...current,
       [name]: '',
+      form: '',
       ...(name === 'password' ? { confirmPassword: '' } : {}),
     }))
-    setIsSubmitted(false)
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const nextErrors = {}
 
@@ -77,20 +76,26 @@ function RegisterPage() {
 
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
-      setIsSubmitted(false)
       return
     }
 
-    setIsSubmitted(true)
-    setValues((current) => ({
-      ...current,
-      password: '',
-      confirmPassword: '',
-    }))
+    setIsSubmitting(true)
+    try {
+      const session = await registerUser({
+        name: values.username,
+        username: values.username,
+        email: values.email,
+        password: values.password,
+      })
+      onSuccess?.(session)
+    } catch (error) {
+      setErrors({ form: error instanceof Error ? error.message : 'No se pudo crear la cuenta. Intenta nuevamente.' })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
-    <AuthLayout>
       <Card className="auth-card auth-card--register">
         <div className="auth-card__header">
           <span className="auth-overline">EMPIEZA TU RECORRIDO</span>
@@ -98,12 +103,8 @@ function RegisterPage() {
           <p>Un perfil para todos tus juegos y nuevas aventuras.</p>
         </div>
 
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          {isSubmitted && (
-            <p className="auth-message auth-message--success" role="status">
-              ¡Todo listo! Esta demo no crea cuentas ni guarda tus datos.
-            </p>
-          )}
+        <form aria-busy={isSubmitting} className="auth-form" onSubmit={handleSubmit} noValidate>
+          {errors.form && <p className="auth-message auth-message--error" role="alert">{errors.form}</p>}
 
           <FormField
             id="register-username"
@@ -139,7 +140,7 @@ function RegisterPage() {
               placeholder="Mínimo 8 caracteres"
               minLength={8}
               maxLength={72}
-              hint="Indicador orientativo calculado localmente; no se envía ni se almacena."
+              hint="Usa una combinación larga y difícil de adivinar."
               value={values.password}
               error={errors.password}
               onChange={(event) => updateField('password', event.target.value)}
@@ -206,7 +207,7 @@ function RegisterPage() {
               <span>Acepto los términos y la política de privacidad.</span>
             </label>
             <small className="auth-terms__note" id="register-terms-note">
-              Aceptación solo visual; no se crea una cuenta en esta demo.
+              Al crear tu cuenta aceptas los términos y la política de privacidad.
             </small>
             {errors.acceptedTerms && (
               <p className="form-field__error" id="register-terms-error" role="alert">
@@ -215,16 +216,15 @@ function RegisterPage() {
             )}
           </div>
 
-          <Button type="submit" className="auth-submit">
-            Crear cuenta <span aria-hidden="true">→</span>
+          <Button disabled={isSubmitting} type="submit" className="auth-submit">
+            {isSubmitting ? 'Creando cuenta…' : 'Crear cuenta'} {!isSubmitting && <span aria-hidden="true">→</span>}
           </Button>
         </form>
 
         <p className="auth-switch">
-          ¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link>
+          ¿Ya tienes cuenta? <button className="auth-text-button" onClick={onLogin} type="button">Iniciar sesión</button>
         </p>
       </Card>
-    </AuthLayout>
   )
 }
 

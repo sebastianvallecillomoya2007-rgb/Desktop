@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "migrate": "node src/migrate.js",
+    "provision-admin": "node src/scripts/provision-admin.js",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "node --test src/utils/jwt.test.js src/server.test.js",

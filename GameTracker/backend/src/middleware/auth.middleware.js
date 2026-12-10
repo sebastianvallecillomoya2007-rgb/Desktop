@@ -60,7 +60,8 @@ async function authenticate(req, res, next) {
 
         const [usuarios] = await pool.execute(
             `SELECT u.id, u.rol_id, u.nombre, u.nombre_usuario, u.correo,
-                    u.foto_perfil, u.biografia, u.estado, r.nombre AS rol
+                    u.foto_perfil, u.banner_perfil, u.biografia,
+                    u.estado, r.nombre AS rol
              FROM usuarios u
              JOIN roles r ON r.id = u.rol_id
              WHERE u.id = ?`,

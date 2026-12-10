@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const path = require("node:path");
 require("dotenv").config();
 
 // Importar rutas
@@ -63,6 +64,10 @@ app.use(limiter);
 // ==================================
 
 app.use(express.json({ limit: "10kb" }));
+app.use("/uploads/profile", express.static(path.join(__dirname, "..", "uploads", "profiles"), {
+    immutable: true,
+    maxAge: "1y"
+}));
 
 // ==================================
 // RUTAS

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import { demoGames } from '../data/demoGames.js'
 import './StatisticsPage.css'
 
@@ -50,6 +51,7 @@ function ActivityChart({ period, onPeriodChange }) {
   const change = ((data.total - data.previous) / data.previous) * 100
 
   return (
+    <LocalizedContent>
     <Card className="statistics-panel statistics-activity">
       <div className="statistics-panel__heading">
         <div>
@@ -69,10 +71,10 @@ function ActivityChart({ period, onPeriodChange }) {
       </div>
       <div className="statistics-activity__summary">
         <strong>{data.total.toFixed(1)} h</strong>
-        <span>{data.label} <span aria-hidden="true">·</span> Demo</span>
+        <span>{data.label}</span>
         <Badge tone="positive">+{change.toFixed(1)}%</Badge>
       </div>
-      <div className="statistics-chart" role="group" aria-label={`Actividad ficticia: ${data.label}`}>
+      <div className="statistics-chart" role="group" aria-label={`Actividad de juego: ${data.label}`}>
         <div className="statistics-chart__axis" aria-hidden="true">
           {data.axis.map((label) => <span key={label}>{label}</span>)}
         </div>
@@ -98,6 +100,7 @@ function ActivityChart({ period, onPeriodChange }) {
         <span>vs. periodo anterior</span>
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -105,6 +108,7 @@ function DistributionPanel({ title, overline, rows, total, valueLabel }) {
   const largest = Math.max(...rows.map((row) => row.value), 1)
 
   return (
+    <LocalizedContent>
     <Card className="statistics-panel statistics-distribution">
       <div className="statistics-panel__heading">
         <div>
@@ -130,8 +134,8 @@ function DistributionPanel({ title, overline, rows, total, valueLabel }) {
           </div>
         ))}
       </div>
-      <p className="statistics-panel__note">Distribución calculada con los datos ficticios de la biblioteca.</p>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -145,6 +149,7 @@ function ProgressEvolution({ average }) {
   const line = points.map((point) => `${point.x},${point.y}`).join(' ')
 
   return (
+    <LocalizedContent>
     <Card className="statistics-panel statistics-evolution">
       <div className="statistics-panel__heading">
         <div>
@@ -180,9 +185,10 @@ function ProgressEvolution({ average }) {
       </svg>
       <div className="statistics-legend">
         <span><i aria-hidden="true" /> Progreso medio de los juegos</span>
-        <span>Últimas 7 semanas · Ejemplo</span>
+        <span>Últimas 7 semanas</span>
       </div>
     </Card>
+    </LocalizedContent>
   )
 }
 
@@ -201,6 +207,7 @@ function StatisticsPage() {
     .sort((first, second) => second.value - first.value)
 
   return (
+    <LocalizedContent>
     <main className="statistics-page" aria-labelledby="statistics-title">
       <header className="statistics-header">
         <div>
@@ -208,7 +215,6 @@ function StatisticsPage() {
           <h1 id="statistics-title">Estadísticas</h1>
           <p>Analiza tu actividad y descubre cómo evoluciona tu progreso.</p>
         </div>
-        <Badge tone="cyan">DEMO · DATOS FICTICIOS</Badge>
       </header>
 
       <section className="statistics-metrics" aria-label="Resumen de estadísticas">
@@ -230,7 +236,7 @@ function StatisticsPage() {
         <Card className="statistics-metric statistics-metric--magenta">
           <span>ACTIVIDAD RECIENTE</span>
           <strong>{activityPeriods.week.total}<small> h</small></strong>
-          <p>En los últimos 7 días · Demo</p>
+          <p>En los últimos 7 días</p>
         </Card>
       </section>
 
@@ -250,7 +256,7 @@ function StatisticsPage() {
           <div
             className="statistics-comparison__bars"
             role="img"
-            aria-label="Comparación ilustrativa: 36.2 horas anteriores y 44 horas actuales"
+            aria-label="Comparación: 36.2 horas anteriores y 44 horas actuales"
           >
             <div>
               <span>Periodo anterior <strong>36.2 h</strong></span>
@@ -261,7 +267,7 @@ function StatisticsPage() {
               <i><b style={{ width: `${(44 / 50) * 100}%` }} /></i>
             </div>
           </div>
-          <Badge tone="positive">Tendencia positiva · Ejemplo</Badge>
+          <Badge tone="positive">Tendencia positiva</Badge>
         </Card>
       </section>
 
@@ -283,8 +289,8 @@ function StatisticsPage() {
       </section>
 
       <ProgressEvolution average={averageProgress} />
-      <p className="statistics-footnote">Los gráficos y comparaciones son ilustrativos y se calculan con datos locales de demostración.</p>
     </main>
+    </LocalizedContent>
   )
 }
 

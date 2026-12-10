@@ -1,9 +1,13 @@
 import { useState } from 'react'
+import { useAppSettings } from './AppSettingsContext.jsx'
+import { translateText } from '../i18n/translations.js'
 import FormField from './FormField.jsx'
 
 function PasswordField({ id, label, error, hint, ...inputProps }) {
   const [visible, setVisible] = useState(false)
-  const visibilityLabel = visible ? 'Ocultar' : 'Mostrar'
+  const { language } = useAppSettings()
+  const visibilityLabel = translateText(visible ? 'Ocultar' : 'Mostrar', language)
+  const accessibleLabel = `${visibilityLabel} ${label.toLocaleLowerCase(language)}`
 
   return (
     <FormField
@@ -16,7 +20,7 @@ function PasswordField({ id, label, error, hint, ...inputProps }) {
         <button
           className="form-field__visibility"
           type="button"
-          aria-label={`${visibilityLabel} ${label.toLowerCase()}`}
+          aria-label={accessibleLabel}
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
         >

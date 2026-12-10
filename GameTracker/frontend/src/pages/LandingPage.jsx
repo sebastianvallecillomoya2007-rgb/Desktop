@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Brand from '../components/Brand.jsx'
 import Card from '../components/Card.jsx'
+import LoginDialog from '../components/LoginDialog.jsx'
+import LocalizedContent from '../i18n/LocalizedContent.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
+import SiteSettings from '../components/SiteSettings.jsx'
 import './LandingPage.css'
 
 const features = [
@@ -121,18 +124,31 @@ function Icon({ name, className = '' }) {
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [authMode, setAuthMode] = useState('login')
+  const navigate = useNavigate()
+  const location = useLocation()
   const menuButtonRef = useRef(null)
   const navigationRef = useRef(null)
+  const loginReturnFocusRef = useRef(null)
   const wasMenuOpen = useRef(false)
+
+  useEffect(() => {
+    if (!location.state?.openLogin && !location.state?.openRegister) return
+    loginReturnFocusRef.current = null
+    setAuthMode(location.state.openRegister ? 'register' : 'login')
+    setLoginOpen(true)
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.search + window.location.hash)
+  }, [location.state])
 
   useEffect(() => {
     if (menuOpen) {
       navigationRef.current?.querySelector('a')?.focus()
-    } else if (wasMenuOpen.current) {
+    } else if (wasMenuOpen.current && !loginOpen) {
       menuButtonRef.current?.focus()
     }
     wasMenuOpen.current = menuOpen
-  }, [menuOpen])
+  }, [loginOpen, menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -151,50 +167,92 @@ function SiteHeader() {
     setMenuOpen(false)
   }
 
+  const closeLogin = useCallback(() => setLoginOpen(false), [])
+
+  function openLogin(event) {
+    loginReturnFocusRef.current = menuOpen
+      ? menuButtonRef.current
+      : event.currentTarget
+    closeMenu()
+    setAuthMode('login')
+    setLoginOpen(true)
+  }
+
+  function openRegister(event) {
+    loginReturnFocusRef.current = event.currentTarget
+    closeMenu()
+    setAuthMode('register')
+    setLoginOpen(true)
+  }
+
+  function handleLoginSuccess() {
+    closeLogin()
+    navigate('/dashboard')
+  }
+
   return (
-    <header className="site-header">
-      <div className="landing-container site-header__inner">
-        <Brand />
-        <nav
-          className={`site-nav${menuOpen ? ' site-nav--open' : ''}`}
-          id="landing-navigation"
-          aria-label="Navegación principal"
-          ref={navigationRef}
-        >
-          <a href="#features" onClick={closeMenu}>Plataforma</a>
-          <a href="#preview" onClick={closeMenu}>Vista previa</a>
-          <a href="#community" onClick={closeMenu}>Comunidad</a>
-          <Link to="/rankings" onClick={closeMenu}>Rankings</Link>
-        </nav>
-        <button
-          className={`site-nav-toggle${menuOpen ? ' site-nav-toggle--open' : ''}`}
-          type="button"
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={menuOpen}
-          aria-controls="landing-navigation"
-          onClick={() => setMenuOpen((current) => !current)}
-          ref={menuButtonRef}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <div className="site-header__actions">
-          <Link className="site-header__login" to="/login">
-            Iniciar sesión
-          </Link>
-          <ButtonLink to="/registro" variant="secondary">
-            Crear cuenta
-          </ButtonLink>
-        </div>
-      </div>
-    </header>
+    <LocalizedContent>
+      <>
+        <header className="site-header">
+          <div className="landing-container site-header__inner">
+            <Brand />
+            <nav
+              className={`site-nav${menuOpen ? ' site-nav--open' : ''}`}
+              id="landing-navigation"
+              aria-label="Navegación principal"
+              ref={navigationRef}
+            >
+              <a href="#features" onClick={closeMenu}>Plataforma</a>
+              <a href="#preview" onClick={closeMenu}>Vista previa</a>
+              <a href="#community" onClick={closeMenu}>Comunidad</a>
+              <Link to="/rankings" onClick={closeMenu}>Rankings</Link>
+              <div className="site-nav__account">
+                <button className="site-nav__login" onClick={openLogin} type="button">
+                  Iniciar sesión
+                </button>
+                <button className="site-nav__login" onClick={openRegister} type="button">Crear cuenta</button>
+              </div>
+            </nav>
+            <button
+              className={`site-nav-toggle${menuOpen ? ' site-nav-toggle--open' : ''}`}
+              type="button"
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuOpen}
+              aria-controls="landing-navigation"
+              onClick={() => setMenuOpen((current) => !current)}
+              ref={menuButtonRef}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <div className="site-header__actions">
+              <SiteSettings />
+              <button className="site-header__login" onClick={openLogin} type="button">
+                Iniciar sesión
+              </button>
+              <ButtonLink to="/" onClick={(event) => { event.preventDefault(); openRegister(event) }}>
+                Crear cuenta
+              </ButtonLink>
+            </div>
+          </div>
+        </header>
+        {loginOpen && (
+          <LoginDialog
+            onClose={closeLogin}
+            onSuccess={handleLoginSuccess}
+            returnFocusRef={loginReturnFocusRef}
+            initialMode={authMode}
+          />
+        )}
+      </>
+    </LocalizedContent>
   )
 }
 
-function ButtonLink({ to, variant = 'primary', children, className = '' }) {
+function ButtonLink({ to, variant = 'primary', children, className = '', onClick }) {
   return (
-    <Link className={`button button--${variant} ${className}`.trim()} to={to}>
+    <Link className={`button button--${variant} ${className}`.trim()} onClick={onClick} to={to}>
       {children}
     </Link>
   )
@@ -202,6 +260,7 @@ function ButtonLink({ to, variant = 'primary', children, className = '' }) {
 
 function DashboardPreview() {
   return (
+    <LocalizedContent>
     <div className="preview-frame" id="preview">
       <div className="preview-frame__glow" aria-hidden="true" />
       <Card className="preview">
@@ -212,7 +271,7 @@ function DashboardPreview() {
             <span />
           </div>
           <span className="preview__topbar-title">PANEL DEL JUGADOR</span>
-          <Badge tone="cyan">DATOS DEMO</Badge>
+          <Badge tone="cyan">TU ESPACIO DE JUEGO</Badge>
         </div>
 
         <div className="preview__welcome">
@@ -220,7 +279,7 @@ function DashboardPreview() {
             <span className="preview__overline">RESUMEN DE ACTIVIDAD</span>
             <h2>Buen juego, Player_07</h2>
           </div>
-          <div className="preview__avatar" aria-label="Avatar ficticio">
+          <div className="preview__avatar" aria-label="Avatar de jugador">
             P7
           </div>
         </div>
@@ -244,7 +303,7 @@ function DashboardPreview() {
         </div>
 
         <div className="preview__lower">
-          <section className="preview-panel preview-chart" aria-label="Actividad semanal de ejemplo">
+          <section className="preview-panel preview-chart" aria-label="Actividad semanal">
             <div className="preview-panel__heading">
               <div>
                 <span className="preview__overline">RITMO DE JUEGO</span>
@@ -312,11 +371,13 @@ function DashboardPreview() {
         Actividad sincronizada
       </div>
     </div>
+    </LocalizedContent>
   )
 }
 
 function FeatureCard({ feature }) {
   return (
+    <LocalizedContent>
     <Card as="article" className={`feature-card feature-card--${feature.tone}`}>
       <span className="feature-card__icon">
         <Icon name={feature.icon} />
@@ -325,11 +386,13 @@ function FeatureCard({ feature }) {
       <p>{feature.description}</p>
       <span className="feature-card__line" aria-hidden="true" />
     </Card>
+    </LocalizedContent>
   )
 }
 
 function StatCard({ stat }) {
   return (
+    <LocalizedContent>
     <Card as="div" className="stat-card">
       <div className="stat-card__top">
         <span className="stat-card__icon"><Icon name={stat.icon} /></span>
@@ -338,11 +401,20 @@ function StatCard({ stat }) {
       <strong>{stat.value}<span>{stat.suffix}</span></strong>
       <small>{stat.label}</small>
     </Card>
+    </LocalizedContent>
   )
 }
 
 function LandingPage() {
+  const navigate = useNavigate()
+
+  function requestRegister(event) {
+    event.preventDefault()
+    navigate('/', { state: { openRegister: true } })
+  }
+
   return (
+    <LocalizedContent>
     <div className="landing">
       <SiteHeader />
       <main>
@@ -362,7 +434,7 @@ function LandingPage() {
                 estadísticas y celebra cada logro con GameTracker.
               </p>
               <div className="landing-hero__actions">
-                <ButtonLink to="/registro">
+                <ButtonLink to="/" onClick={requestRegister}>
                   Crear cuenta gratis <Icon name="arrow" />
                 </ButtonLink>
                 <ButtonLink to="/rankings" variant="secondary">
@@ -371,7 +443,7 @@ function LandingPage() {
               </div>
               <div className="landing-hero__note">
                 <Icon name="spark" />
-                <span>Una demo visual con datos ficticios. Sin conectar tu cuenta.</span>
+                <span>Organiza tu colección, registra tus partidas y comparte tus logros.</span>
               </div>
             </div>
             <DashboardPreview />
@@ -406,7 +478,7 @@ function LandingPage() {
                 <span className="section-kicker">TU HISTORIA, EN DATOS</span>
                 <h2 id="stats-title">Cada hora deja huella.</h2>
               </div>
-              <Badge tone="purple">EJEMPLO DE DEMO</Badge>
+              <Badge tone="purple">TU PROGRESO</Badge>
             </div>
             <p className="landing-stats__disclaimer">
               Cifras ilustrativas para mostrar la experiencia; no representan a
@@ -438,10 +510,10 @@ function LandingPage() {
             <Card className="community-preview">
               <div className="community-preview__header">
                 <div>
-                  <span className="preview__overline">FEED DE EJEMPLO</span>
+                  <span className="preview__overline">ACTIVIDAD RECIENTE</span>
                   <h3>En la comunidad</h3>
                 </div>
-                <Badge tone="magenta">DEMO</Badge>
+                <Badge tone="magenta">COMUNIDAD</Badge>
               </div>
               <div className="community-post">
                 <div className="community-post__avatar community-post__avatar--one">K</div>
@@ -469,7 +541,7 @@ function LandingPage() {
               </div>
               <div className="community-preview__footer">
                 <Icon name="community" />
-                <span>Actividad ficticia · solo vista previa</span>
+                <span>Actividad reciente</span>
                 <Icon name="arrow" />
               </div>
             </Card>
@@ -481,8 +553,8 @@ function LandingPage() {
             <div className="landing-cta__mark"><Icon name="spark" /></div>
             <span className="section-kicker">TU PRÓXIMA PARTIDA EMPIEZA AQUÍ</span>
             <h2>Haz que cada sesión cuente.</h2>
-            <p>Explora la demo de GameTracker y descubre una nueva forma de seguir tu progreso.</p>
-            <ButtonLink to="/registro">
+            <p>Explora GameTracker y descubre una nueva forma de seguir tu progreso.</p>
+            <ButtonLink to="/" onClick={requestRegister}>
               Crear cuenta <Icon name="arrow" />
             </ButtonLink>
           </div>
@@ -493,7 +565,6 @@ function LandingPage() {
           <div className="site-footer__brand">
             <Brand footer />
             <p>Tu progreso gaming, en un solo lugar.</p>
-            <Badge tone="cyan">DATOS DE DEMOSTRACIÓN</Badge>
           </div>
           <nav className="site-footer__nav" aria-label="Enlaces del producto">
             <span>EXPLORAR</span>
@@ -503,13 +574,14 @@ function LandingPage() {
             <Link to="/comunidad">Comunidad</Link>
           </nav>
           <div className="site-footer__meta">
-            <Link to="/login">Iniciar sesión</Link>
-            <Link to="/registro">Crear cuenta</Link>
-            <span className="site-footer__copyright">© 2026 GameTracker · Demo</span>
+            <Link to="/" state={{ openLogin: true }}>Iniciar sesión</Link>
+            <Link to="/" state={{ openRegister: true }}>Crear cuenta</Link>
+            <span className="site-footer__copyright">© 2026 GameTracker</span>
           </div>
         </div>
       </footer>
     </div>
+    </LocalizedContent>
   )
 }
 
